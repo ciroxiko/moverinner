@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b7qgxo4sb8q8l"]
+
+[ext_resource type="Script" uid="uid://8k7qlw30m41i" path="res://thingies/settingsofsettings.gd" id="1_ddwxy"]
+
+[node name="Node" type="Node" unique_id=690527899]
+script = ExtResource("1_ddwxy")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://3j4aba8w8dod"
+path="res://.godot/imported/Done all that there is to do.ogg-8ae370aa0ed14ca8ab9c70c2856a7d3e.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/end/Done all that there is to do.ogg"
+dest_files=["res://.godot/imported/Done all that there is to do.ogg-8ae370aa0ed14ca8ab9c70c2856a7d3e.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

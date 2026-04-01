@@ -1,0 +1,247 @@
+[gd_scene format=3 uid="uid://bue360k25g18d"]
+
+[ext_resource type="Texture2D" uid="uid://25ynrpd7qww" path="res://textures/secrett.png" id="1_cddrc"]
+[ext_resource type="Script" uid="uid://bhvhl17x16pwy" path="res://thingies/settings.gd" id="1_pm36b"]
+[ext_resource type="Texture2D" uid="uid://bneb1pagsetvi" path="res://textures/pausemenu/back.png" id="3_7ioe8"]
+[ext_resource type="Texture2D" uid="uid://caxxh8gwhtdxy" path="res://textures/pausemenu/backs.png" id="4_hchww"]
+
+[sub_resource type="Gradient" id="Gradient_1lfsi"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 0.4509804)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cddrc"]
+gradient = SubResource("Gradient_1lfsi")
+fill_to = Vector2(1, 0.014534884)
+
+[sub_resource type="InputEventKey" id="InputEventKey_71mqq"]
+device = -1
+keycode = 77
+unicode = 109
+
+[sub_resource type="Shortcut" id="Shortcut_3j6r5"]
+events = [SubResource("InputEventKey_71mqq")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_3lj6o"]
+device = -1
+keycode = 4194342
+
+[sub_resource type="InputEventKey" id="InputEventKey_3j6r5"]
+device = -1
+keycode = 70
+unicode = 102
+
+[sub_resource type="Shortcut" id="Shortcut_6mhpt"]
+events = [SubResource("InputEventKey_3lj6o"), SubResource("InputEventKey_3j6r5")]
+
+[node name="Settings" type="Control" unique_id=1461981316]
+process_mode = 2
+visible = false
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+script = ExtResource("1_pm36b")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=2070853752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_cddrc")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=672870067]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+vertical_scroll_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ScrollContainer" unique_id=2134252238]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer/MarginContainer" unique_id=948118784]
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1586661582]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+disabled = true
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1871702814]
+layout_mode = 2
+text = "Master Volume"
+
+[node name="volume" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1863898739]
+layout_mode = 2
+min_value = -80.0
+max_value = 5.0
+
+[node name="Label5" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=2108711387]
+layout_mode = 2
+text = "Music Volume"
+
+[node name="volume2" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1357948702]
+layout_mode = 2
+min_value = -80.0
+max_value = 5.0
+
+[node name="Label6" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1572020083]
+layout_mode = 2
+text = "SFX Volume"
+
+[node name="volume3" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=394539244]
+layout_mode = 2
+min_value = -80.0
+max_value = 5.0
+
+[node name="Label2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=943683061]
+layout_mode = 2
+text = "Muted"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1354847980]
+layout_mode = 2
+
+[node name="mutebox" type="CheckBox" parent="ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1900442419]
+layout_mode = 2
+shortcut = SubResource("Shortcut_3j6r5")
+text = " "
+expand_icon = true
+
+[node name="whichtomute" type="OptionButton" parent="ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1850021960]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Mute main"
+popup/item_0/id = 0
+popup/item_1/text = "Mute music"
+popup/item_1/id = 1
+popup/item_2/text = "Mute sfx"
+popup/item_2/id = 2
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1286789910]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "[\"M\" to mute]"
+
+[node name="Label3" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=668789203]
+visible = false
+layout_mode = 2
+text = "Screen resolution"
+
+[node name="resolutions" type="OptionButton" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=2081267243]
+visible = false
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "600x600"
+popup/item_0/id = 0
+popup/item_1/text = "1600x900"
+popup/item_1/id = 1
+popup/item_2/text = "1366x768"
+popup/item_2/id = 2
+popup/item_3/text = "1280x1024"
+popup/item_3/id = 3
+
+[node name="Label4" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=2042367695]
+layout_mode = 2
+text = "Fullscreenie"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1655598174]
+layout_mode = 2
+
+[node name="fullbox" type="CheckBox" parent="ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=968938403]
+layout_mode = 2
+shortcut = SubResource("Shortcut_6mhpt")
+expand_icon = true
+
+[node name="Label" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2" unique_id=95575414]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "[\"F11\" or \"F\" to Fullscreen]"
+
+[node name="Label7" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=748042498]
+layout_mode = 2
+text = "Brightness"
+
+[node name="gamma" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=420037564]
+layout_mode = 2
+min_value = 0.1
+max_value = 5.0
+step = 0.1
+value = 0.1
+
+[node name="Label8" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=645721419]
+layout_mode = 2
+text = "(adjust until the \"secret\" in the left side isnt visible no more)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="valueofgamam" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=201322576]
+layout_mode = 2
+text = "1%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect2" type="TextureRect" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=875152392]
+layout_mode = 2
+texture = ExtResource("1_cddrc")
+stretch_mode = 3
+
+[node name="Label9" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=181355138]
+layout_mode = 2
+text = "Mouse sensibility"
+
+[node name="volume4" type="HSlider" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=1676380918]
+layout_mode = 2
+max_value = 6.0
+step = 0.01
+value = 0.5
+
+[node name="valueofsens2" type="Label" parent="ScrollContainer/MarginContainer/VBoxContainer" unique_id=415459756]
+layout_mode = 2
+text = "1%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="backgroundmusic" type="AudioStreamPlayer" parent="." unique_id=1237719977]
+volume_db = -20.0
+autoplay = true
+
+[node name="TextureButton" type="TextureButton" parent="." unique_id=872958887]
+texture_filter = 3
+layout_mode = 0
+offset_left = 5.0
+offset_top = 14.0
+offset_right = 128.0
+offset_bottom = 66.0
+texture_normal = ExtResource("3_7ioe8")
+texture_hover = ExtResource("4_hchww")
+ignore_texture_size = true
+stretch_mode = 0
+
+[connection signal="pressed" from="ScrollContainer/MarginContainer/VBoxContainer/TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="value_changed" from="ScrollContainer/MarginContainer/VBoxContainer/volume" to="." method="_on_volume_value_changed"]
+[connection signal="value_changed" from="ScrollContainer/MarginContainer/VBoxContainer/volume2" to="." method="_on_volume_2_value_changed"]
+[connection signal="value_changed" from="ScrollContainer/MarginContainer/VBoxContainer/volume3" to="." method="_on_volume_3_value_changed"]
+[connection signal="toggled" from="ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/mutebox" to="." method="_on_mutebox_toggled"]
+[connection signal="item_selected" from="ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer/whichtomute" to="." method="_on_whichtomute_item_selected"]
+[connection signal="item_selected" from="ScrollContainer/MarginContainer/VBoxContainer/resolutions" to="." method="_on_resolutions_item_selected"]
+[connection signal="toggled" from="ScrollContainer/MarginContainer/VBoxContainer/HBoxContainer2/fullbox" to="." method="_on_fullbox_toggled"]
+[connection signal="value_changed" from="ScrollContainer/MarginContainer/VBoxContainer/gamma" to="." method="_on_gamma_value_changed"]
+[connection signal="value_changed" from="ScrollContainer/MarginContainer/VBoxContainer/volume4" to="." method="_on_volume_4_value_changed"]
+[connection signal="finished" from="backgroundmusic" to="." method="_on_backgroundmusic_finished"]
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

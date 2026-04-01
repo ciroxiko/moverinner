@@ -1,0 +1,365 @@
+[gd_scene format=3 uid="uid://clctr38ukb0nx"]
+
+[ext_resource type="Texture2D" uid="uid://dc4w24js2lrxi" path="res://textures/fan.png" id="1_k83te"]
+[ext_resource type="Script" uid="uid://pfp3nfg28tqx" path="res://thingies/fan.gd" id="1_pyisy"]
+[ext_resource type="AudioStream" uid="uid://3go8astbxr74" path="res://audios/boost.wav" id="3_ln7lh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_pyisy"]
+height = 4.95
+
+[sub_resource type="Animation" id="Animation_pyisy"]
+resource_name = "FAN"
+length = 0.103
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.03333334, 0.06666668, 0.10000001),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_ln7lh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite3D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6hht8"]
+_data = {
+&"FAN": SubResource("Animation_pyisy"),
+&"RESET": SubResource("Animation_ln7lh")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyisy"]
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_ln7lh"]
+material = SubResource("StandardMaterial3D_pyisy")
+inner_radius = 0.668
+outer_radius = 0.781
+
+[sub_resource type="TorusMesh" id="TorusMesh_6hht8"]
+material = SubResource("StandardMaterial3D_pyisy")
+inner_radius = 0.668
+outer_radius = 0.781
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hbs0x"]
+shading_mode = 0
+
+[sub_resource type="TorusMesh" id="TorusMesh_pyisy"]
+material = SubResource("StandardMaterial3D_hbs0x")
+inner_radius = 0.668
+outer_radius = 0.781
+
+[sub_resource type="Animation" id="Animation_6hht8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("torus1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.20000002, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("torus2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.20000002, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("torus3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.20000002, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("torus1:transparency")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("torus2:transparency")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("torus3:transparency")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("torus3:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.3, 1, 0.3)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("torus1:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.3, 1, 0.3)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("torus2:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.3, 1, 0.3)]
+}
+
+[sub_resource type="Animation" id="Animation_hbs0x"]
+resource_name = "blow"
+length = 2.0
+step = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("torus1:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.51, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.20000002, 0), Vector3(0, 0.099999994, 0), Vector3(0, 4.3, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("torus2:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.20000002, 0), Vector3(0, 0.099999994, 0), Vector3(0, 4.3, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("torus3:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.20000002, 0), Vector3(0, 0.099999994, 0), Vector3(0, 4.3, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("torus1:transparency")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.53, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0, 1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("torus2:transparency")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.53, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0, 1.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("torus3:transparency")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.53, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [1.0, 1.0, 0.0, 1.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("torus3:scale")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.3, 1, 0.3), Vector3(0.595, 1.983, 0.595)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("torus1:scale")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.5, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.3, 1, 0.3), Vector3(0.595, 1.983, 0.595)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("torus2:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.5, 1.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.3, 1, 0.3), Vector3(0.595, 1.983, 0.595)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h8hwm"]
+_data = {
+&"RESET": SubResource("Animation_6hht8"),
+&"blow": SubResource("Animation_hbs0x")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pyisy"]
+
+[node name="Node3D" type="RigidBody3D" unique_id=1437698541]
+collision_layer = 128
+collision_mask = 128
+freeze = true
+script = ExtResource("1_pyisy")
+knockback_force = 50.0
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=977778233]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.002, 0)
+double_sided = false
+texture_filter = 2
+texture = ExtResource("1_k83te")
+hframes = 4
+
+[node name="Area3D" type="Area3D" parent="." unique_id=149518801]
+collision_layer = 250
+collision_mask = 250
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=473103964]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+shape = SubResource("CylinderShape3D_pyisy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1646993180]
+libraries/ = SubResource("AnimationLibrary_6hht8")
+autoplay = &"FAN"
+
+[node name="delay" type="Timer" parent="." unique_id=1752553698]
+wait_time = 2.0
+autostart = true
+
+[node name="torus1" type="MeshInstance3D" parent="." unique_id=358075135]
+transform = Transform3D(0.3, 0, 0, 0, 1, 0, 0, 0, 0.3, 0, -0.20000002, 0)
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("TorusMesh_ln7lh")
+
+[node name="torus2" type="MeshInstance3D" parent="." unique_id=1215451388]
+transform = Transform3D(0.3, 0, 0, 0, 1, 0, 0, 0, 0.3, 0, -0.20000002, 0)
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("TorusMesh_6hht8")
+
+[node name="torus3" type="MeshInstance3D" parent="." unique_id=1126015961]
+transform = Transform3D(0.3, 0, 0, 0, 1, 0, 0, 0, 0.3, 0, -0.20000002, 0)
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("TorusMesh_pyisy")
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="." unique_id=2038718544]
+libraries/ = SubResource("AnimationLibrary_h8hwm")
+speed_scale = 4.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=95539901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
+shape = SubResource("SphereShape3D_pyisy")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1566778975]
+stream = ExtResource("3_ln7lh")
+unit_size = 2.0
+max_distance = 6.0
+bus = &"sfx"
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]
+[connection signal="timeout" from="delay" to="." method="_on_delay_timeout"]

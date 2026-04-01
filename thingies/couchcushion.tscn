@@ -1,0 +1,311 @@
+[gd_scene format=3 uid="uid://ckm7lbrbnil1l"]
+
+[ext_resource type="Script" uid="uid://btbls2y750kh5" path="res://thingies/couchcushion.gd" id="1_anm2s"]
+[ext_resource type="ArrayMesh" uid="uid://dd7xxsa4sgd02" path="res://models/couch.obj" id="1_epa3j"]
+[ext_resource type="Texture2D" uid="uid://dkf0hsr7uw1w6" path="res://textures/extrataskthingies/cushion.png" id="2_r8p7w"]
+[ext_resource type="Texture2D" uid="uid://bvwpjw67qai8a" path="res://textures/pressspace.png" id="3_rpk6k"]
+[ext_resource type="Texture2D" uid="uid://dv3rxf0ikobw4" path="res://textures/extrataskthingies/arrow.png" id="4_rpk6k"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rpk6k"]
+size = Vector3(2.7, 0.5, 1.8000001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jcjrp"]
+size = Vector3(0.4, 0.5, 1.8000001)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dlhm3"]
+size = Vector3(2, 1.1, 0.4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_anm2s"]
+size = Vector2(1228, 100)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rpk6k"]
+size = Vector2(96, 24)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_anm2s"]
+radius = 55.578773
+
+[sub_resource type="Animation" id="Animation_jcjrp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.084852815, 3.2800002, 0.084852815)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/thecollisioner:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1004, 100)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D:current")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Control/Sprite2D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0.69461083)]
+}
+
+[sub_resource type="Animation" id="Animation_dlhm3"]
+resource_name = "movearound"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(-2.036, 3.28, 2.206), Vector3(0.084852815, 3.2800002, 0.084852815), Vector3(2.206173, 3.2800002, -2.0364678)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/thecollisioner:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1004, 100), Vector2(574.975, 100), Vector2(145.225, 100)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Control/Sprite2D:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 0.69461083), Vector2(1.36, 0.275)]
+}
+
+[sub_resource type="Animation" id="Animation_anm2s"]
+resource_name = "start"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:current")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ps6vh"]
+_data = {
+&"RESET": SubResource("Animation_jcjrp"),
+&"movearound": SubResource("Animation_dlhm3"),
+&"start": SubResource("Animation_anm2s")
+}
+
+[sub_resource type="Animation" id="Animation_muhhv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/Sprite3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/thecollisioner/Area2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ln534"]
+resource_name = "lower"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Node3D/Sprite3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, -5, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/thecollisioner/Area2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 429.615)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gnvn2"]
+_data = {
+&"RESET": SubResource("Animation_muhhv"),
+&"lower": SubResource("Animation_ln534")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_anm2s"]
+size = Vector3(3, 1.6, 1.7)
+
+[node name="couchcushion" type="Node3D" unique_id=764192387 groups=["interactables"]]
+script = ExtResource("1_anm2s")
+
+[node name="Couch" type="MeshInstance3D" parent="." unique_id=91299651]
+transform = Transform3D(0.42426443, -7.579129e-15, 0.70710707, -2.4868996e-14, 1.0000007, 4.2632564e-14, -0.4242645, -1.4210855e-14, 0.7071075, 0, 0, 0)
+mesh = ExtResource("1_epa3j")
+
+[node name="StaticBody3D10" type="StaticBody3D" parent="Couch" unique_id=190507655]
+transform = Transform3D(1.0000013, 3.8634685e-08, 3.5762787e-07, 1.4210872e-14, 0.90000254, -4.5298865e-08, 5.9604645e-08, 7.7550325e-08, 0.6000024, -0.070197105, -4.7683716e-07, 0.38212156)
+collision_layer = 64
+collision_mask = 64
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Couch/StaticBody3D10" unique_id=1413558051]
+transform = Transform3D(0.9999715, -3.1441516e-12, 2.9802322e-08, 3.0198066e-14, 0.99991745, 3.6148862e-12, 0, -7.652545e-12, 0.9999794, 0.04999444, 0.25000817, 0.08445501)
+shape = SubResource("BoxShape3D_rpk6k")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Couch/StaticBody3D10" unique_id=1666753974]
+transform = Transform3D(0.9999715, -3.772982e-12, -2.9802322e-08, 3.5527137e-15, 0.99991715, 3.6131098e-12, 0, -8.4554586e-12, 0.99997926, -1.099973, 0.6944512, 0.08445549)
+shape = SubResource("BoxShape3D_jcjrp")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Couch/StaticBody3D10" unique_id=1380429132]
+transform = Transform3D(0.9999715, -3.7871928e-12, -2.9802322e-08, 3.5527137e-15, 0.99991715, 3.6131098e-12, 0, -8.462564e-12, 0.99997926, 1.2431469, 0.6944512, 0.08445549)
+shape = SubResource("BoxShape3D_jcjrp")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Couch/StaticBody3D10" unique_id=780277800]
+transform = Transform3D(0.9999715, -4.0500936e-12, -2.9802322e-08, 3.5527137e-15, 0.99991715, 3.6131098e-12, 0, -8.73257e-12, 0.99997926, 0.04999423, 0.9944266, 0.78444004)
+shape = SubResource("BoxShape3D_dlhm3")
+
+[node name="Control" type="Control" parent="." unique_id=1571521652]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BADbadspot" type="Area2D" parent="Control" unique_id=1878185390]
+position = Vector2(579, 619)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/BADbadspot" unique_id=959195523]
+shape = SubResource("RectangleShape2D_anm2s")
+
+[node name="thegoodspot" type="Area2D" parent="Control" unique_id=537042192]
+position = Vector2(575, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/thegoodspot" unique_id=626849765]
+shape = SubResource("RectangleShape2D_rpk6k")
+
+[node name="thecollisioner" type="Node2D" parent="Control" unique_id=1972043545]
+position = Vector2(1004, 100)
+
+[node name="Area2D" type="Area2D" parent="Control/thecollisioner" unique_id=1726857019]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/thecollisioner/Area2D" unique_id=1716482578]
+shape = SubResource("CircleShape2D_anm2s")
+
+[node name="Sprite2D" type="Sprite2D" parent="Control" unique_id=564462914]
+position = Vector2(577, 596)
+scale = Vector2(1, 0.69461083)
+texture = ExtResource("3_rpk6k")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1166470786]
+transform = Transform3D(-0.7071068, 0, -0.7071068, 0, 1, 0, 0.7071068, 0, -0.7071068, -2, 1.695, -2)
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=1785076867]
+transform = Transform3D(-0.42426404, 0, -0.4242641, 0, 0.5999999, 0, 0.4242641, 0, -0.42426404, 0.084852695, 0.88000035, 0.08485246)
+visible = false
+shaded = true
+double_sided = false
+texture_filter = 2
+texture = ExtResource("2_r8p7w")
+
+[node name="Node3D" type="Node3D" parent="." unique_id=1597833694]
+transform = Transform3D(-0.42426404, 0, -0.4242641, 0, 0.6, 0, 0.4242641, 0, -0.42426404, 0.084852815, 3.2800002, 0.084852815)
+visible = false
+
+[node name="Sprite3D" type="Sprite3D" parent="Node3D" unique_id=1049943051]
+transform = Transform3D(1, 0, -2.9802322e-08, 0, 0.99999994, 0, 2.9802322e-08, 0, 1, 0, 0, 0)
+shaded = true
+double_sided = false
+texture_filter = 2
+texture = ExtResource("2_r8p7w")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Node3D" unique_id=1134009079]
+transform = Transform3D(1, 0, 0, 0, 3.075, 0, 0, 0, 1, 0, -2.2458763, 0)
+double_sided = false
+texture_filter = 2
+texture = ExtResource("4_rpk6k")
+
+[node name="movearound" type="AnimationPlayer" parent="." unique_id=1358363642]
+libraries/ = SubResource("AnimationLibrary_ps6vh")
+autoplay = &"movearound"
+
+[node name="lower" type="AnimationPlayer" parent="." unique_id=1351990498]
+libraries/ = SubResource("AnimationLibrary_gnvn2")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=86822175]
+transform = Transform3D(0.42426443, -7.579129e-15, 0.70710707, -2.4868996e-14, 1.0000007, 4.2632564e-14, -0.4242645, -1.4210855e-14, 0.7071075, 0, 0, 0)
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=16284235]
+transform = Transform3D(1, -1.5246593e-20, 0, -4.8450285e-19, 1, 4.8450285e-19, 0, 2.6850944e-19, 1, 1.1920929e-07, 0.7000003, 0.65)
+shape = SubResource("BoxShape3D_anm2s")
+
+[connection signal="area_entered" from="Control/BADbadspot" to="." method="_on_ba_dbadspot_area_entered"]
+[connection signal="area_entered" from="Control/thegoodspot" to="." method="_on_thegoodspot_area_entered"]

@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://kade10jf353s"]
+
+[ext_resource type="Script" uid="uid://dlfd6xojanyqy" path="res://levels/level_1.gd" id="1_pdpul"]
+[ext_resource type="PackedScene" uid="uid://bkxq2suc24sa4" path="res://thingies/player.tscn" id="1_sjb42"]
+[ext_resource type="Texture2D" uid="uid://4k4nlj1rf2f" path="res://textures/grass.png" id="3_lf3p4"]
+[ext_resource type="AudioStream" uid="uid://bbewg86oycdqj" path="res://audios/winnerwinner.wav" id="7_8hd6v"]
+[ext_resource type="Texture2D" uid="uid://bdfvbrjwa5g6i" path="res://icon.svg" id="12_bekh1"]
+[ext_resource type="PackedScene" uid="uid://bi1s2gjt5gjyd" path="res://models/hosuee.tscn" id="23_53hnx"]
+[ext_resource type="PackedScene" uid="uid://dgokgeb2vyvxq" path="res://thingies/truck.tscn" id="30_4mjh6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pdtm5"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_b3oru"]
+sky_material = SubResource("ProceduralSkyMaterial_pdtm5")
+
+[sub_resource type="Environment" id="Environment_ua5ty"]
+background_mode = 2
+sky = SubResource("Sky_b3oru")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61w3m"]
+albedo_texture = ExtResource("3_lf3p4")
+uv1_scale = Vector3(5, 5, 5)
+uv1_triplanar = true
+uv2_triplanar_sharpness = 1.2311445
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pdpul"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_sjb42"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[node name="Node3D" type="Node3D" unique_id=1314195663]
+script = ExtResource("1_pdpul")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2045994473]
+environment = SubResource("Environment_ua5ty")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1417729659]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="player" parent="." unique_id=1112215900 instance=ExtResource("1_sjb42")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -9)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=960899091]
+transform = Transform3D(130.5, 0, 0, 0, 1, 0, 0, 0, 83.9, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_61w3m")
+mesh = SubResource("PlaneMesh_pdpul")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1219027966]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1222967169]
+shape = SubResource("ConcavePolygonShape3D_sjb42")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="MeshInstance3D" unique_id=589250507]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D2" unique_id=1409109938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+shape = SubResource("ConcavePolygonShape3D_sjb42")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=67008934]
+stream = ExtResource("7_8hd6v")
+
+[node name="Label" type="Label" parent="." unique_id=892417400]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -11.5
+offset_right = 44.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 88
+text = "YOU WIN!!!!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=163336319]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = 43.5
+offset_right = 243.0
+offset_bottom = 164.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 41
+text = "YOU WIN!!!!"
+horizontal_alignment = 1
+
+[node name="HOSUEE" parent="." unique_id=439986649 instance=ExtResource("23_53hnx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 3)
+
+[node name="truck" parent="." unique_id=1140167345 instance=ExtResource("30_4mjh6")]
+transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, -20, 0, -6)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=710281046]
+transform = Transform3D(1, 0, 0, 0, 0.39999998, 0, 0, 0, 2.7, -7.103022, 4.1072135, 6.518802)
+texture = ExtResource("12_bekh1")
+
+[node name="Sprite3D2" type="Label3D" parent="." unique_id=1359374264]
+transform = Transform3D(1, 0, 0, 0, 0.39999998, 0, 0, 0, 2.7, -6.103022, 4.1072135, 6.518802)
+text = "odot"
+
+[editable path="HOSUEE"]
+[editable path="HOSUEE/packagegoeshere14"]
+[editable path="HOSUEE/packagegoeshere15"]
+[editable path="HOSUEE/packagegoeshere1"]
+[editable path="HOSUEE/packagegoeshere2"]
+[editable path="HOSUEE/packagegoeshere3"]
+[editable path="HOSUEE/packagegoeshere4"]
+[editable path="HOSUEE/packagegoeshere5"]
+[editable path="HOSUEE/packagegoeshere6"]
+[editable path="HOSUEE/packagegoeshere7"]
+[editable path="HOSUEE/packagegoeshere8"]
+[editable path="HOSUEE/packagegoeshere9"]
+[editable path="HOSUEE/packagegoeshere10"]
+[editable path="HOSUEE/packagegoeshere11"]
+[editable path="HOSUEE/packagegoeshere12"]
+[editable path="HOSUEE/packagegoeshere13"]

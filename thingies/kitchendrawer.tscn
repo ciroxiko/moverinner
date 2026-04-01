@@ -1,0 +1,261 @@
+[gd_scene format=3 uid="uid://b5sg16up5oy75"]
+
+[ext_resource type="PackedScene" uid="uid://dml4dfml2osjx" path="res://models/kitchendrawer.glb" id="1_jeiml"]
+[ext_resource type="Texture2D" uid="uid://byn3wheou7tb7" path="res://textures/extrataskthingies/kitchenspritehseet.png" id="2_hadqv"]
+[ext_resource type="Script" uid="uid://b4m53hkkuqjph" path="res://thingies/kitchendrawer.gd" id="2_ledn1"]
+
+[sub_resource type="Animation" id="Animation_ledn1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:current")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cube:blend_shapes/Key 1")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_yw3tr"]
+resource_name = "gitout"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:current")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cube:blend_shapes/Key 1")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="Animation" id="Animation_klxjp"]
+resource_name = "openup"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:current")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Cube:blend_shapes/Key 1")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yw3tr"]
+_data = {
+&"RESET": SubResource("Animation_ledn1"),
+&"gitout": SubResource("Animation_yw3tr"),
+&"openup": SubResource("Animation_klxjp")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ledn1"]
+size = Vector3(0.7, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_klxjp"]
+size = Vector3(0.7626953, 1.1, 2)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledn1"]
+size = Vector2(110, 132)
+
+[node name="kitchendrawer" unique_id=754422876 groups=["interactables"] instance=ExtResource("1_jeiml")]
+script = ExtResource("2_ledn1")
+
+[node name="Sprite3D" type="Sprite3D" parent="." index="1" unique_id=1842603870]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.5, 0.68904847, 0.6)
+visible = false
+billboard = 2
+texture = ExtResource("2_hadqv")
+hframes = 5
+
+[node name="Sprite3D2" type="Sprite3D" parent="." index="2" unique_id=1089506136]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.5, 0.68904847, 0.20000002)
+visible = false
+billboard = 2
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 1
+
+[node name="Sprite3D3" type="Sprite3D" parent="." index="3" unique_id=951299947]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.5, 0.68904847, -0.19999999)
+visible = false
+billboard = 2
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 2
+
+[node name="Sprite3D4" type="Sprite3D" parent="." index="4" unique_id=950002962]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.5, 0.68904847, -0.6)
+visible = false
+billboard = 2
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 3
+
+[node name="Sprite3D5" type="Sprite3D" parent="." index="5" unique_id=1383624742]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.5, 0.24050519, 0.6)
+visible = false
+billboard = 2
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 3
+
+[node name="Sprite3D6" type="Sprite3D" parent="." index="6" unique_id=1875984205]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.5, 0.24050519, 0.20000002)
+visible = false
+billboard = 2
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 4
+
+[node name="Sprite3D7" type="Sprite3D" parent="." index="7" unique_id=1377640310]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.5, 0.24050519, -0.19999999)
+visible = false
+billboard = 2
+texture = ExtResource("2_hadqv")
+hframes = 5
+
+[node name="Sprite3D8" type="Sprite3D" parent="." index="8" unique_id=133487442]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.5, 0.24050519, -0.6)
+visible = false
+billboard = 2
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 1
+
+[node name="Camera3D" type="Camera3D" parent="." index="9" unique_id=871849398]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7, 0.6, 0)
+
+[node name="Node2D" type="Node2D" parent="." index="10" unique_id=1653540242]
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" index="0" unique_id=715500185]
+scale = Vector2(1.5208334, 1.5208334)
+texture = ExtResource("2_hadqv")
+hframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="11" unique_id=880183707]
+libraries/ = SubResource("AnimationLibrary_yw3tr")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." index="12" unique_id=68668031]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" index="0" unique_id=736605322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35000005, 0.5, 0)
+shape = SubResource("BoxShape3D_ledn1")
+
+[node name="Area3D" type="Area3D" parent="." index="13" unique_id=2031339333]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=488088821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38134766, 0.55, -1.1920929e-07)
+shape = SubResource("BoxShape3D_klxjp")
+
+[node name="Control" type="Control" parent="." index="14" unique_id=217243057]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Area2D1" type="Area2D" parent="Control" index="0" unique_id=2094421931]
+position = Vector2(367, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D1" index="0" unique_id=1214662131]
+shape = SubResource("RectangleShape2D_ledn1")
+
+[node name="Area2D2" type="Area2D" parent="Control" index="1" unique_id=576513538]
+position = Vector2(506, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D2" index="0" unique_id=1180490873]
+shape = SubResource("RectangleShape2D_ledn1")
+
+[node name="Area2D3" type="Area2D" parent="Control" index="2" unique_id=2000975685]
+position = Vector2(648, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D3" index="0" unique_id=1683994085]
+shape = SubResource("RectangleShape2D_ledn1")
+
+[node name="Area2D4" type="Area2D" parent="Control" index="3" unique_id=1404864723]
+position = Vector2(789, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D4" index="0" unique_id=1636429750]
+shape = SubResource("RectangleShape2D_ledn1")
+
+[node name="Area2D5" type="Area2D" parent="Control" index="4" unique_id=1470580343]
+position = Vector2(367, 458)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D5" index="0" unique_id=1580997025]
+shape = SubResource("RectangleShape2D_ledn1")
+
+[node name="Area2D6" type="Area2D" parent="Control" index="5" unique_id=763422173]
+position = Vector2(506, 458)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D6" index="0" unique_id=1619507497]
+shape = SubResource("RectangleShape2D_ledn1")
+
+[node name="Area2D7" type="Area2D" parent="Control" index="6" unique_id=327826940]
+position = Vector2(648, 458)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D7" index="0" unique_id=1043966658]
+shape = SubResource("RectangleShape2D_ledn1")
+
+[node name="Area2D8" type="Area2D" parent="Control" index="7" unique_id=1043396698]
+position = Vector2(789, 458)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D8" index="0" unique_id=730381479]
+shape = SubResource("RectangleShape2D_ledn1")
+
+[connection signal="mouse_entered" from="Control/Area2D1" to="." method="_on_area_2d_1_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D2" to="." method="_on_area_2d_2_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D3" to="." method="_on_area_2d_3_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D4" to="." method="_on_area_2d_4_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D5" to="." method="_on_area_2d_5_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D6" to="." method="_on_area_2d_6_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D7" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D7" to="." method="_on_area_2d_7_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D8" to="." method="_on_area_2d_8_mouse_entered"]

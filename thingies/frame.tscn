@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bxvym1s14m6m4"]
+
+[ext_resource type="PackedScene" uid="uid://c0bx5r7y56m4k" path="res://models/frame.glb" id="1_hhnux"]
+[ext_resource type="Texture2D" uid="uid://br4tg2fmv7kkr" path="res://textures/extrataskthingies/screenie324.png" id="2_4037u"]
+[ext_resource type="Script" uid="uid://bdi1m5vrekfkv" path="res://thingies/frame.gd" id="2_ss5g5"]
+
+[node name="frame" unique_id=19557 instance=ExtResource("1_hhnux")]
+script = ExtResource("2_ss5g5")
+
+[node name="Cube" parent="." index="0" unique_id=1256172822]
+lod_bias = 0.1
+
+[node name="Sprite3D" type="Sprite3D" parent="." index="1" unique_id=412643916]
+transform = Transform3D(-2.906807e-08, 0, 0.66499996, 0, 0.66499996, 0, -0.66499996, 0, -2.906807e-08, 0.1, 0, 0)
+shaded = true
+double_sided = false
+texture_filter = 2
+texture = ExtResource("2_4037u")

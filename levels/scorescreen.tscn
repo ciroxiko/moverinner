@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://d0icwr80jhihu"]
+
+[ext_resource type="Texture2D" uid="uid://dg2xtck1vdqi1" path="res://textures/carpet.png" id="1_em4on"]
+[ext_resource type="Script" uid="uid://b23jqtnmfnsa6" path="res://levels/scorescreen.gd" id="1_qk6pr"]
+[ext_resource type="VideoStream" uid="uid://bnrquglh7lejv" path="res://textures/scorescreen/videos/Drank.ogv" id="3_bw8qp"]
+[ext_resource type="Texture2D" uid="uid://bisn5dbuw8afg" path="res://textures/scorescreen/nextlevel.png" id="3_dml4i"]
+[ext_resource type="Texture2D" uid="uid://doheddf1pnlk1" path="res://textures/scorescreen/menu.png" id="4_bw8qp"]
+[ext_resource type="VideoStream" uid="uid://b5q3r2omowxsc" path="res://textures/scorescreen/videos/Prank.ogv" id="4_f2jr5"]
+[ext_resource type="VideoStream" uid="uid://dnlpnvqrjub4j" path="res://textures/scorescreen/videos/rankS.ogv" id="4_lqujq"]
+[ext_resource type="VideoStream" uid="uid://bfovsu2pet1yg" path="res://textures/scorescreen/videos/rankA.ogv" id="5_3potb"]
+[ext_resource type="VideoStream" uid="uid://bqd1y8vngafay" path="res://textures/scorescreen/videos/rankB.ogv" id="6_g00ms"]
+[ext_resource type="VideoStream" uid="uid://bnohglww5rlyd" path="res://textures/scorescreen/videos/rankC.ogv" id="7_kokbx"]
+[ext_resource type="AudioStream" uid="uid://hm5cf4m4umwf" path="res://music/challeng/drumroll.ogg" id="11_3potb"]
+
+[node name="Control" type="Control" unique_id=1545498060]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qk6pr")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1862401078]
+modulate = Color(0.2909656, 0.2909656, 0.29096556, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_em4on")
+
+[node name="rankvideo" type="Control" parent="." unique_id=844565571]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="P" type="VideoStreamPlayer" parent="rankvideo" unique_id=51814202]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("4_f2jr5")
+bus = &"sfx"
+
+[node name="S" type="VideoStreamPlayer" parent="rankvideo" unique_id=1621157372]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("4_lqujq")
+bus = &"sfx"
+
+[node name="A" type="VideoStreamPlayer" parent="rankvideo" unique_id=1310930880]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("5_3potb")
+bus = &"sfx"
+
+[node name="B" type="VideoStreamPlayer" parent="rankvideo" unique_id=817217270]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("6_g00ms")
+bus = &"sfx"
+
+[node name="C" type="VideoStreamPlayer" parent="rankvideo" unique_id=324147968]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("7_kokbx")
+bus = &"sfx"
+
+[node name="D" type="VideoStreamPlayer" parent="rankvideo" unique_id=68235157]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -64.0
+offset_top = -36.0
+offset_right = 64.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+stream = ExtResource("3_bw8qp")
+bus = &"sfx"
+
+[node name="rank" type="Label" parent="." unique_id=184626498]
+visible = false
+layout_mode = 0
+offset_left = 815.0
+offset_top = 20.0
+offset_right = 984.0
+offset_bottom = 368.0
+theme_override_font_sizes/font_size = 255
+text = "M"
+
+[node name="Label2" type="Label" parent="." unique_id=78708191]
+layout_mode = 1
+offset_left = 472.0
+offset_top = 20.0
+offset_right = 704.0
+offset_bottom = 78.0
+theme_override_font_sizes/font_size = 42
+text = "you got a...."
+
+[node name="Label3" type="Label" parent="." unique_id=257935243]
+layout_mode = 1
+offset_left = 82.0
+offset_top = 87.0
+offset_right = 314.0
+offset_bottom = 145.0
+theme_override_font_sizes/font_size = 42
+text = "time taken:"
+
+[node name="Label4" type="Label" parent="." unique_id=1537964899]
+layout_mode = 1
+offset_left = 82.0
+offset_top = 248.0
+offset_right = 314.0
+offset_bottom = 306.0
+theme_override_font_sizes/font_size = 42
+text = "the time start:"
+
+[node name="time" type="Label" parent="." unique_id=2104713311]
+layout_mode = 1
+offset_left = 77.0
+offset_top = 160.0
+offset_right = 309.0
+offset_bottom = 218.0
+theme_override_font_sizes/font_size = 42
+text = "time taken:"
+
+[node name="time2" type="Label" parent="." unique_id=1872770222]
+layout_mode = 1
+offset_left = 80.0
+offset_top = 316.0
+offset_right = 312.0
+offset_bottom = 374.0
+theme_override_font_sizes/font_size = 42
+text = "time taken:"
+
+[node name="next" type="TextureButton" parent="." unique_id=1326669752]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -257.0
+offset_top = -161.0
+offset_right = -45.0
+offset_bottom = -55.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("3_dml4i")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="menu" type="TextureButton" parent="." unique_id=1316717220]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1085.0
+offset_top = -161.0
+offset_right = -873.0
+offset_bottom = -55.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("4_bw8qp")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1751304208]
+stream = ExtResource("11_3potb")
+
+[connection signal="pressed" from="next" to="." method="_on_next_pressed"]
+[connection signal="pressed" from="menu" to="." method="_on_menu_pressed"]

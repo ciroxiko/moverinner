@@ -1,0 +1,419 @@
+[gd_scene format=3 uid="uid://de3mal13eqqmo"]
+
+[ext_resource type="PackedScene" uid="uid://ua256kw2wrbm" path="res://models/toolbox.glb" id="1_0liht"]
+[ext_resource type="Script" uid="uid://dlywuowkkshll" path="res://thingies/toolboxthingy.gd" id="2_24k0i"]
+[ext_resource type="Texture2D" uid="uid://hb8nn14cc4b4" path="res://textures/extrataskthingies/toolboxpatchthingy.png" id="2_k3wem"]
+[ext_resource type="Texture2D" uid="uid://d3gj0rpwah7ol" path="res://textures/extrataskthingies/OUTLINEoftools.png" id="3_d4rna"]
+[ext_resource type="Texture2D" uid="uid://b1ttq62dxspte" path="res://textures/extrataskthingies/toolboxpatchthingyover.png" id="3_xl4k5"]
+[ext_resource type="Texture2D" uid="uid://cqralr8hjhsig" path="res://textures/extrataskthingies/tools.png" id="6_5xcig"]
+[ext_resource type="Texture2D" uid="uid://br0orcyp2f1a2" path="res://textures/extrataskthingies/wrench.png" id="6_85rsl"]
+[ext_resource type="Texture2D" uid="uid://jgmy6nxej7uh" path="res://textures/extrataskthingies/screwdiver.png" id="7_nchww"]
+[ext_resource type="Texture2D" uid="uid://c8o17p62q3qtm" path="res://textures/extrataskthingies/grab.png" id="7_xot7j"]
+[ext_resource type="Texture2D" uid="uid://gmw2xo6e2iht" path="res://textures/extrataskthingies/hammer.png" id="10_6662t"]
+[ext_resource type="Texture2D" uid="uid://c7m2bmcn8tmkb" path="res://textures/extrataskthingies/pliers.png" id="11_khue7"]
+[ext_resource type="Texture2D" uid="uid://s06e4q3prk7b" path="res://textures/extrataskthingies/nails.png" id="12_gabkk"]
+
+[sub_resource type="Animation" id="Animation_6662t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube:blend_shapes/Key 1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1.5707964, -3.1415925, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite3D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.09999998, 0.47999996, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite3D/Sprite3D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -8.1607254e-10, -0.018669546)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite3D/Sprite3D2:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(1, 1, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera3D:current")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_khue7"]
+resource_name = "intro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube:blend_shapes/Key 1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.08, 0.16, 0.21985781, 0.26581213, 0.3385036, 0.39383593, 0.46761236, 0.48171666, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0, 0.1, 0), Vector3(0.13999999, 0.2581976, 0), Vector3(0.15999997, 0.28375724, 0), Vector3(0.32, 0.368, 0), Vector3(0.43971562, 0.39267716, 0), Vector3(0.53162426, 0.42160183, 0), Vector3(0.6770072, 0.3907374, 0), Vector3(0.78767186, 0.3173961, 0), Vector3(0.9352247, 0.34465152, 0), Vector3(0.9634333, 0.36188185, 0), Vector3(1, 0, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.21985781, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.78539824, 1.5707963, -1.5707965), Vector3(1.3089972, 1.5707961, -1.5707966), Vector3(1.3550876, 1.7883668, -1.294254), Vector3(1.5707964, -3.1415925, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite3D:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.16, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.099999964, 0.59999996, 0.99999994), Vector3(0.38799995, 0.7279998, 0.9999999), Vector3(1, 1, 1)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite3D/Sprite3D2:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.6, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, -8.1607254e-10, -0.018669546), Vector3(5.9604645e-08, -0.3, -0.018669533)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Sprite3D/Sprite3D2:scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.6, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.0000001, 0.3, 1)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera3D:current")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.006835632),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gabkk"]
+_data = {
+&"RESET": SubResource("Animation_6662t"),
+&"intro": SubResource("Animation_khue7")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xcig"]
+size = Vector2(73, 191)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6662t"]
+
+[node name="toolbox" unique_id=845597312 groups=["interactables"] instance=ExtResource("1_0liht")]
+script = ExtResource("2_24k0i")
+
+[node name="Camera3D" type="Camera3D" parent="." index="0" unique_id=1727133901]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0.90000004, 1.5, 0)
+
+[node name="handthingy" type="Control" parent="." index="2" unique_id=519606354]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="tool2" type="Sprite2D" parent="handthingy" index="0" unique_id=1994198056]
+visible = false
+z_index = 1
+position = Vector2(0, -39)
+texture = ExtResource("6_5xcig")
+hframes = 5
+
+[node name="Sprite2D" type="Sprite2D" parent="handthingy" index="1" unique_id=124184440]
+z_index = 2
+position = Vector2(20, 25.000008)
+scale = Vector2(0.34418604, 0.34418592)
+texture = ExtResource("7_xot7j")
+hframes = 4
+
+[node name="Sprite3D" type="Sprite3D" parent="." index="3" unique_id=949112198]
+transform = Transform3D(-0.09999998, -7.247798e-08, 6.600236e-15, 0, -2.0981465e-08, -1, 1.5099577e-08, -0.47999996, 4.371139e-08, 0, 0.1, 0)
+texture_filter = 2
+render_priority = 1
+texture = ExtResource("2_k3wem")
+
+[node name="toolspot" type="Sprite3D" parent="Sprite3D" index="0" unique_id=808145461]
+transform = Transform3D(0.2999999, 0, 0, 0, 0.45000002, 0, -1.0587912e-22, 0, 1, 0.3, 2.591964e-08, -0.0070278943)
+flip_h = true
+texture_filter = 2
+render_priority = 2
+texture = ExtResource("3_d4rna")
+hframes = 5
+
+[node name="toolspot2" type="Sprite3D" parent="Sprite3D" index="1" unique_id=1225150677]
+transform = Transform3D(0.2999999, 0, 0, 0, 0.45000002, 0, -1.0587912e-22, 0, 1, 0, -3.0719605e-10, -0.0070278943)
+flip_h = true
+texture_filter = 2
+render_priority = 2
+texture = ExtResource("3_d4rna")
+hframes = 5
+
+[node name="toolspot3" type="Sprite3D" parent="Sprite3D" index="2" unique_id=1960987731]
+transform = Transform3D(0.2999999, 0, 0, 0, 0.45000002, 0, -1.0587912e-22, 0, 1, -0.29999995, -2.6534025e-08, -0.0070278943)
+flip_h = true
+texture_filter = 2
+render_priority = 2
+texture = ExtResource("3_d4rna")
+hframes = 5
+
+[node name="toolspot4" type="Sprite3D" parent="Sprite3D" index="3" unique_id=811647148]
+transform = Transform3D(0.2999999, 0, 0, 0, 0.45000002, 0, -1.0587912e-22, 0, 1, -0.5999999, -5.2760853e-08, -0.0070278943)
+flip_h = true
+texture_filter = 2
+render_priority = 2
+texture = ExtResource("3_d4rna")
+hframes = 5
+
+[node name="Sprite3D2" type="Sprite3D" parent="Sprite3D" index="4" unique_id=462484206]
+transform = Transform3D(1, 0, 1.6940657e-21, 0, 1, 0, -1.6940657e-21, 0, 1, 0, -8.1607254e-10, -0.018669546)
+flip_h = true
+texture_filter = 2
+render_priority = 3
+texture = ExtResource("3_xl4k5")
+
+[node name="tool1" type="Sprite3D" parent="Sprite3D" index="5" unique_id=966445819]
+transform = Transform3D(0.2999999, -2.8607872e-08, 6.600234e-15, 1.9071901e-08, 0.45000002, 1.4210855e-14, -1.4901161e-08, -8.881784e-15, 1, 0.29999995, 4.435463e-08, -0.02159933)
+visible = false
+flip_h = true
+texture_filter = 2
+render_priority = 2
+texture = ExtResource("6_5xcig")
+hframes = 5
+
+[node name="tool2" type="Sprite3D" parent="Sprite3D" index="6" unique_id=1528040746]
+transform = Transform3D(0.2999999, -2.8607872e-08, 6.600234e-15, 1.9071901e-08, 0.45000002, 1.4210855e-14, -1.4901161e-08, -8.881784e-15, 1, 0, -9.440981e-10, -0.0215993)
+visible = false
+flip_h = true
+texture_filter = 2
+render_priority = 2
+texture = ExtResource("6_5xcig")
+hframes = 5
+
+[node name="tool3" type="Sprite3D" parent="Sprite3D" index="7" unique_id=1196988528]
+transform = Transform3D(0.2999999, -2.8607872e-08, 6.600234e-15, 1.9071901e-08, 0.45000002, 1.4210855e-14, -1.4901161e-08, -8.881784e-15, 1, -0.29999995, -4.6242846e-08, -0.02159939)
+visible = false
+flip_h = true
+texture_filter = 2
+render_priority = 2
+texture = ExtResource("6_5xcig")
+hframes = 5
+
+[node name="tool4" type="Sprite3D" parent="Sprite3D" index="8" unique_id=1884693303]
+transform = Transform3D(0.2999999, -2.8607872e-08, 6.600234e-15, 1.9071901e-08, 0.45000002, 1.4210855e-14, -1.4901161e-08, -8.881784e-15, 1, -0.5999999, -9.1541594e-08, -0.02159927)
+visible = false
+flip_h = true
+texture_filter = 2
+render_priority = 2
+texture = ExtResource("6_5xcig")
+hframes = 5
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="4" unique_id=444871023]
+libraries/ = SubResource("AnimationLibrary_gabkk")
+
+[node name="Control" type="Control" parent="." index="5" unique_id=489112902]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="wrench" type="TextureButton" parent="Control" index="0" unique_id=24954955]
+layout_mode = 0
+offset_left = 1002.0
+offset_top = 396.0
+offset_right = 1084.0
+offset_bottom = 539.0
+action_mode = 0
+keep_pressed_outside = true
+texture_normal = ExtResource("6_85rsl")
+ignore_texture_size = true
+stretch_mode = 0
+
+[node name="screwdriver" type="TextureButton" parent="Control" index="1" unique_id=834559775]
+layout_mode = 0
+offset_left = 900.0
+offset_top = 389.0
+offset_right = 996.0
+offset_bottom = 539.0
+action_mode = 0
+keep_pressed_outside = true
+texture_normal = ExtResource("7_nchww")
+
+[node name="hammer" type="TextureButton" parent="Control" index="2" unique_id=1167453223]
+layout_mode = 0
+offset_left = 1031.0
+offset_top = 229.0
+offset_right = 1127.0
+offset_bottom = 379.0
+action_mode = 0
+keep_pressed_outside = true
+texture_normal = ExtResource("10_6662t")
+
+[node name="pliers" type="TextureButton" parent="Control" index="3" unique_id=1248176332]
+layout_mode = 0
+offset_left = 919.0
+offset_top = 231.0
+offset_right = 1015.0
+offset_bottom = 381.0
+action_mode = 0
+keep_pressed_outside = true
+texture_normal = ExtResource("11_khue7")
+
+[node name="nails" type="TextureButton" parent="Control" index="4" unique_id=2079839698]
+layout_mode = 0
+offset_left = 968.0
+offset_top = 92.0
+offset_right = 1064.0
+offset_bottom = 242.0
+action_mode = 0
+keep_pressed_outside = true
+texture_normal = ExtResource("12_gabkk")
+
+[node name="Area2D1" type="Area2D" parent="Control" index="5" unique_id=919160600]
+position = Vector2(519, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D1" index="0" unique_id=1804067623]
+position = Vector2(-1.5, 33.5)
+shape = SubResource("RectangleShape2D_5xcig")
+
+[node name="Area2D2" type="Area2D" parent="Control" index="6" unique_id=1842714350]
+position = Vector2(603, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D2" index="0" unique_id=688743974]
+position = Vector2(-1.5, 33.5)
+shape = SubResource("RectangleShape2D_5xcig")
+
+[node name="Area2D3" type="Area2D" parent="Control" index="7" unique_id=1764917060]
+position = Vector2(689, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D3" index="0" unique_id=2123620521]
+position = Vector2(-1.5, 33.5)
+shape = SubResource("RectangleShape2D_5xcig")
+
+[node name="Area2D4" type="Area2D" parent="Control" index="8" unique_id=1210126976]
+position = Vector2(773, 296)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Control/Area2D4" index="0" unique_id=1487626613]
+position = Vector2(-1.5, 33.5)
+shape = SubResource("RectangleShape2D_5xcig")
+
+[node name="Area3D" type="Area3D" parent="." index="6" unique_id=1011670552]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=2142121877]
+shape = SubResource("BoxShape3D_6662t")
+
+[connection signal="button_up" from="Control/wrench" to="." method="_on_button_up"]
+[connection signal="pressed" from="Control/wrench" to="." method="_on_wrench_pressed"]
+[connection signal="button_up" from="Control/screwdriver" to="." method="_on_button_up"]
+[connection signal="pressed" from="Control/screwdriver" to="." method="_on_screwdriver_pressed"]
+[connection signal="button_up" from="Control/hammer" to="." method="_on_button_up"]
+[connection signal="pressed" from="Control/hammer" to="." method="_on_hammer_pressed"]
+[connection signal="button_up" from="Control/pliers" to="." method="_on_button_up"]
+[connection signal="pressed" from="Control/pliers" to="." method="_on_pliers_pressed"]
+[connection signal="button_up" from="Control/nails" to="." method="_on_button_up"]
+[connection signal="pressed" from="Control/nails" to="." method="_on_nails_pressed"]
+[connection signal="mouse_entered" from="Control/Area2D1" to="." method="_on_area_2d_1_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D2" to="." method="_on_area_2d_2_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D3" to="." method="_on_area_2d_3_mouse_entered"]
+[connection signal="mouse_entered" from="Control/Area2D4" to="." method="_on_area_2d_4_mouse_entered"]

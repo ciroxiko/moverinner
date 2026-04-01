@@ -1,0 +1,1206 @@
+[gd_scene format=4 uid="uid://dplqkktvejbrv"]
+
+[ext_resource type="Script" uid="uid://dlfd6xojanyqy" path="res://levels/level_1.gd" id="1_0iniy"]
+[ext_resource type="PackedScene" uid="uid://uu2yf2bpx3u8" path="res://comitmen_tmanager.res" id="2_ci5uh"]
+[ext_resource type="Texture2D" uid="uid://idqcyc288fjg" path="res://textures/image.png" id="3_xx8p4"]
+[ext_resource type="Texture2D" uid="uid://cpjgw1l3il1sf" path="res://models/car.png" id="4_qhthv"]
+[ext_resource type="Texture2D" uid="uid://pkan4j4ceoh6" path="res://textures/stativ.png" id="5_dl3g3"]
+[ext_resource type="Texture2D" uid="uid://dxda1uc2r3hdh" path="res://textures/tiles.png" id="6_c4r4a"]
+[ext_resource type="Texture2D" uid="uid://1sf0oqqg5y7w" path="res://textures/ref/IAAC.png" id="7_a0he2"]
+[ext_resource type="PackedScene" uid="uid://bkxq2suc24sa4" path="res://thingies/player.tscn" id="8_2huta"]
+[ext_resource type="Texture2D" uid="uid://4k4nlj1rf2f" path="res://textures/grass.png" id="9_pn30a"]
+[ext_resource type="AudioStream" uid="uid://bbewg86oycdqj" path="res://audios/winnerwinner.wav" id="10_f2ouy"]
+[ext_resource type="PackedScene" uid="uid://bi1s2gjt5gjyd" path="res://models/hosuee.tscn" id="11_kvrp5"]
+[ext_resource type="Texture2D" uid="uid://bi7lat6h78n0e" path="res://textures/planks.png" id="12_0iniy"]
+[ext_resource type="Texture2D" uid="uid://c4m4wafiqe68s" path="res://models/kitcn.png" id="12_vowui"]
+[ext_resource type="PackedScene" uid="uid://de3mal13eqqmo" path="res://thingies/toolboxthingy.tscn" id="13_ye34r"]
+[ext_resource type="Texture2D" uid="uid://bdfvbrjwa5g6i" path="res://icon.svg" id="14_l78rl"]
+[ext_resource type="PackedScene" uid="uid://dgokgeb2vyvxq" path="res://thingies/truck.tscn" id="15_lph7v"]
+[ext_resource type="PackedScene" uid="uid://clctr38ukb0nx" path="res://thingies/fan.tscn" id="17_a104j"]
+[ext_resource type="Texture2D" uid="uid://b575but37r8dr" path="res://textures/WHOMISTHIS.png" id="18_v0pkk"]
+[ext_resource type="Texture2D" uid="uid://d2h5wcrxow7in" path="res://textures/son.png" id="19_ff834"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_a5s8o"]
+panorama = ExtResource("3_xx8p4")
+
+[sub_resource type="Sky" id="Sky_b3oru"]
+sky_material = SubResource("PanoramaSkyMaterial_a5s8o")
+
+[sub_resource type="Environment" id="Environment_ua5ty"]
+background_mode = 2
+sky = SubResource("Sky_b3oru")
+ambient_light_sky_contribution = 0.5
+reflected_light_source = 1
+tonemap_mode = 2
+adjustment_enabled = true
+
+[sub_resource type="Animation" id="Animation_ls4ot"]
+resource_name = "0null"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:adjustment_color_correction")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_contrast")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:adjustment_brightness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:adjustment_saturation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_tx362"]
+resource_name = "1scary"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:adjustment_brightness")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.42]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_contrast")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.25]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:adjustment_saturation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:adjustment_color_correction")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_l7nqg"]
+resource_name = "2evil"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:adjustment_brightness")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_contrast")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:adjustment_saturation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:adjustment_color_correction")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("4_qhthv")]
+}
+
+[sub_resource type="Animation" id="Animation_w7ck5"]
+resource_name = "3trippy"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:adjustment_saturation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_brightness")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:adjustment_contrast")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:adjustment_color_correction")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("5_dl3g3")]
+}
+
+[sub_resource type="Animation" id="Animation_2nn5w"]
+resource_name = "4cow"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:adjustment_saturation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_color_correction")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("6_c4r4a")]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:adjustment_contrast")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:adjustment_brightness")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_ou4v7"]
+resource_name = "5inverted"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:adjustment_contrast")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-1.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_color_correction")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:adjustment_saturation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:adjustment_brightness")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_53hnx"]
+resource_name = "6bue"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:adjustment_color_correction")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("7_a0he2")]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_saturation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:adjustment_contrast")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:adjustment_brightness")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_a5s8o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:environment:adjustment_color_correction")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:environment:adjustment_contrast")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:environment:adjustment_brightness")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:environment:adjustment_saturation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tx362"]
+_data = {
+&"0null": SubResource("Animation_ls4ot"),
+&"1scary": SubResource("Animation_tx362"),
+&"2evil": SubResource("Animation_l7nqg"),
+&"3trippy": SubResource("Animation_w7ck5"),
+&"4cow": SubResource("Animation_2nn5w"),
+&"5inverted": SubResource("Animation_ou4v7"),
+&"6bue": SubResource("Animation_53hnx"),
+&"RESET": SubResource("Animation_a5s8o")
+}
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61w3m"]
+albedo_texture = ExtResource("9_pn30a")
+uv1_scale = Vector3(5, 5, 5)
+uv1_triplanar = true
+uv2_triplanar_sharpness = 1.2311445
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pdpul"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_sjb42"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mxlax"]
+albedo_texture = ExtResource("12_0iniy")
+uv1_scale = Vector3(0.393, 0.475, 1.01)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ebk10"]
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_2564b"]
+_surfaces = [{
+"aabb": AABB(-0.02, -0.035263225, 0, 0.06, 0.060063228, 1e-05),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("CtejvLM4EL0AAAAACtejvF8pyzwAAAAACtcjPV8pyzwAAAAACtcjPSxwEL0AAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jfc5r"]
+resource_name = "Cube_008"
+_surfaces = [{
+"aabb": AABB(-0.02, -0.035263225, 0, 0.06, 0.060063228, 1e-05),
+"attribute_data": PackedByteArray("AABgPwAAgD4AAGA/AAAAPwAAID8AAAA/AAAgPwAAgD4="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"material": SubResource("StandardMaterial3D_ebk10"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("CtejvLM4EL0AAAAACtejvF8pyzwAAAAACtcjPV8pyzwAAAAACtcjPSxwEL0AAAAA/3//fw4ABsD/f/9/AAD/v/9//38OAAbA/3//fxwADcA=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_2564b")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_0iniy"]
+data = PackedVector3Array(-0.02, -0.0352, 0, -0.02, 0.024799999, 0, 0.04, 0.024799999, 0, 0.04, 0.024799999, 0, 0.04, -0.035299998, 0, -0.02, -0.0352, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0iniy"]
+albedo_texture = ExtResource("12_0iniy")
+uv1_scale = Vector3(37.46, 37.46, 37.46)
+uv1_triplanar = true
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_xx8p4"]
+data = PackedVector3Array(-0.02, -0.0352, 0, -0.02, 0.024799999, 0, 0.04, 0.024799999, 0, 0.04, 0.024799999, 0, 0.04, -0.035299998, 0, -0.02, -0.0352, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8bcou"]
+albedo_texture = ExtResource("12_vowui")
+
+[sub_resource type="BoxMesh" id="BoxMesh_0iniy"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ci5uh"]
+data = PackedVector3Array(-0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, -0.5, -0.5, -0.5, -0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xx8p4"]
+albedo_texture = ExtResource("14_l78rl")
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_qhthv"]
+_surfaces = [{
+"aabb": AABB(-0.02, -0.035263225, 0, 0.06, 0.060063228, 1e-05),
+"format": 34359742465,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("CtejvLM4EL0AAAAACtejvF8pyzwAAAAACtcjPV8pyzwAAAAACtcjPSxwEL0AAAAA")
+}]
+blend_shape_mode = 0
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_jq2cn"]
+resource_name = "Cube_008"
+_surfaces = [{
+"aabb": AABB(-0.02, -0.035263225, 0, 0.06, 0.060063228, 1e-05),
+"attribute_data": PackedByteArray("AABgPwAAgD4AAGA/AAAAPwAAID8AAAA/AAAgPwAAgD4="),
+"format": 34359742487,
+"index_count": 6,
+"index_data": PackedByteArray("AAABAAIAAgADAAAA"),
+"material": SubResource("StandardMaterial3D_xx8p4"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 4,
+"vertex_data": PackedByteArray("CtejvLM4EL0AAAAACtejvF8pyzwAAAAACtcjPV8pyzwAAAAACtcjPSxwEL0AAAAA/3//fw4ABsD/f/9/AAD/v/9//38OAAbA/3//fxwADcA=")
+}]
+blend_shape_mode = 0
+shadow_mesh = SubResource("ArrayMesh_qhthv")
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_a5s8o"]
+data = PackedVector3Array(-0.02, -0.0352, 0, -0.02, 0.024799999, 0, 0.04, 0.024799999, 0, 0.04, 0.024799999, 0, 0.04, -0.035299998, 0, -0.02, -0.0352, 0)
+
+[sub_resource type="Animation" id="Animation_jq2cn"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite3D:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite3D2:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite3D4:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_f7u7y"]
+resource_name = "dancedance"
+length = 0.2
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../Sprite3D:flip_h")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../Sprite3D2:flip_h")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("../Sprite3D4:flip_h")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jq2cn"]
+_data = {
+&"RESET": SubResource("Animation_jq2cn"),
+&"dancedance": SubResource("Animation_f7u7y")
+}
+
+[node name="Node3D" type="Node3D" unique_id=1314195663]
+script = ExtResource("1_0iniy")
+
+[node name="COMITMENTmanager" parent="." unique_id=1053290628 instance=ExtResource("2_ci5uh")]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2045994473]
+environment = SubResource("Environment_ua5ty")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment" unique_id=1234013089]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_tx362")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1417729659]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="player" parent="." unique_id=1112215900 instance=ExtResource("8_2huta")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, -12)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=960899091]
+transform = Transform3D(130.5, 0, 0, 0, 1, 0, 0, 0, 83.9, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_61w3m")
+mesh = SubResource("PlaneMesh_pdpul")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1219027966]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1222967169]
+shape = SubResource("ConcavePolygonShape3D_sjb42")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="MeshInstance3D" unique_id=589250507]
+collision_layer = 3
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D2" unique_id=1409109938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+shape = SubResource("ConcavePolygonShape3D_sjb42")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=67008934]
+stream = ExtResource("10_f2ouy")
+
+[node name="Label" type="Label" parent="." unique_id=892417400]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -11.5
+offset_right = 44.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 88
+text = "YOU WIN!!!!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=163336319]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = 43.5
+offset_right = 243.0
+offset_bottom = 164.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 41
+text = "YOU WIN!!!!"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=971861480]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = 114.5
+offset_right = 243.0
+offset_bottom = 235.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 29
+text = "go to the truck to leave"
+horizontal_alignment = 1
+
+[node name="HOSUEE" parent="." unique_id=557752972 instance=ExtResource("11_kvrp5")]
+transform = Transform3D(-1, 8.742278e-08, 0, -8.742278e-08, -1, 0, 0, 0, 1, 0, 21.001, 3)
+
+[node name="Camera3D" parent="HOSUEE/Cube_003/kitchendrawer" parent_id_path=PackedInt32Array(557752972, 754422876) index="9" unique_id=871849398]
+transform = Transform3D(-4.3711374e-08, 3.1058787e-22, 0.99999976, 0, 0.9999995, -1.0446916e-21, -0.9999995, 7.1054206e-15, -4.3711346e-08, 1.6999998, 0.6000001, 9.536743e-07)
+
+[node name="Node2D" parent="HOSUEE/Cube_003/kitchendrawer" parent_id_path=PackedInt32Array(557752972, 754422876) index="10" unique_id=1653540242]
+visible = false
+
+[node name="kitchenbedroom" parent="HOSUEE/Cube_003" parent_id_path=PackedInt32Array(557752972, 543867978) index="9" unique_id=460976932]
+transform = Transform3D(0.2415, -6.3578305e-08, 7.579125e-15, -7.947289e-09, 1.0000002, 9.05975e-08, -1.3006288e-15, -6.291494e-08, 1.0000001, 0.0033, -0.010002293, -0.13888894)
+
+[node name="Cube_014" type="MeshInstance3D" parent="HOSUEE/Cube_003" parent_id_path=PackedInt32Array(557752972, 543867978) index="10" unique_id=1718408245]
+transform = Transform3D(-4.3310194, 3.4469464e-14, -2.9140926e-07, -1.6550431e-14, 3.3075006, 5.43069e-07, 3.155248e-07, 4.4905016e-07, -2.7777786, 0.07123676, -0.17567721, -0.0105320215)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("ArrayMesh_jfc5r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_003/Cube_014" unique_id=1539956549]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_003/Cube_014/StaticBody3D" unique_id=1290819849]
+shape = SubResource("ConcavePolygonShape3D_0iniy")
+
+[node name="kitchenbathroom" parent="HOSUEE/Cube_003" parent_id_path=PackedInt32Array(557752972, 543867978) index="11" unique_id=1020742696]
+transform = Transform3D(-0.24150003, -8.742281e-08, 4.5470956e-15, 2.1112616e-08, -1.0000008, -1.9550491e-07, 7.6905107e-16, -1.3576727e-07, 1.0000004, -0.09333335, -0.20000005, -0.16700001)
+
+[node name="Cube_008" parent="HOSUEE" index="5" unique_id=110648821]
+material_override = SubResource("StandardMaterial3D_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_008" index="0" unique_id=1621646105]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_008/StaticBody3D" unique_id=1998633072]
+shape = SubResource("ConcavePolygonShape3D_xx8p4")
+
+[node name="Bathroom" parent="HOSUEE/Cube_009" parent_id_path=PackedInt32Array(557752972, 1170612151) index="2" unique_id=852633195]
+material_override = SubResource("StandardMaterial3D_8bcou")
+
+[node name="bathroomkitchen" parent="HOSUEE/Cube_009" parent_id_path=PackedInt32Array(557752972, 1170612151) index="8" unique_id=1723950512]
+transform = Transform3D(4.7683724e-09, 0.30000016, 1.57361e-08, -0.0694353, 5.732058e-16, -1.5736106e-08, -3.0351128e-09, -1.3113424e-08, 0.36000016, 0.06700001, -0.006000001, -0.066)
+
+[node name="Cube_017" type="MeshInstance3D" parent="HOSUEE/Cube_009" parent_id_path=PackedInt32Array(557752972, 1170612151) index="11" unique_id=1120553596]
+transform = Transform3D(-1.0004659, 5.4176477e-15, -8.74228e-08, -3.8231522e-15, 0.5198479, 1.629208e-07, 8.7463526e-08, 8.4693966e-08, -1.0000007, 0.07938105, 0.011116842, -0.00019153953)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("ArrayMesh_jfc5r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_009/Cube_017" unique_id=1281295845]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_009/Cube_017/StaticBody3D" unique_id=894737445]
+shape = SubResource("ConcavePolygonShape3D_0iniy")
+
+[node name="Cube_016" type="MeshInstance3D" parent="HOSUEE/Cube_010" parent_id_path=PackedInt32Array(557752972, 110326158) index="12" unique_id=929030342]
+transform = Transform3D(-1.0004655, 9.850268e-15, -8.742279e-08, -1.042646e-14, 0.94517756, 2.3841864e-07, 8.746348e-08, 2.2534789e-07, -1.0000004, -0.039618976, 0.000116840005, -0.00019153953)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("ArrayMesh_jfc5r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_010/Cube_016" unique_id=509031220]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_010/Cube_016/StaticBody3D" unique_id=837868441]
+shape = SubResource("ConcavePolygonShape3D_0iniy")
+
+[node name="rug" parent="HOSUEE" index="14" unique_id=180516333]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 5.3, -25.5)
+
+[node name="tablegarage" parent="HOSUEE" index="15" unique_id=1533591316]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 6.3, -25.5)
+
+[node name="couch" parent="HOSUEE" index="16" unique_id=516662490]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 5.3, -24.5)
+
+[node name="shelf" parent="HOSUEE" index="17" unique_id=198424424]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 5.3, -24.5)
+
+[node name="car" parent="HOSUEE" index="18" unique_id=567337779]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 5.3, -25.5)
+
+[node name="bed" parent="HOSUEE" index="19" unique_id=51098273]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 6.3, -25.505688)
+
+[node name="closet" parent="HOSUEE" index="20" unique_id=1972756005]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 6.3, -24.5)
+
+[node name="bedsidetabel2" parent="HOSUEE" index="21" unique_id=120780109]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 8.3, -25.5)
+
+[node name="bathub" parent="HOSUEE" index="22" unique_id=1187532438]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 9.3, -25.5)
+
+[node name="bedsidetabel1" parent="HOSUEE" index="23" unique_id=81454181]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2, 8.3, -24.5)
+
+[node name="sink" parent="HOSUEE" index="24" unique_id=983188408]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 8.3, -24.5)
+
+[node name="toilet" parent="HOSUEE" index="25" unique_id=15430686]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4, 8.3, -25.5)
+
+[node name="oven" parent="HOSUEE" index="26" unique_id=553804400]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 9.3, -25.505688)
+
+[node name="fridge" parent="HOSUEE" index="27" unique_id=1765796026]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 12.3, -24.5)
+
+[node name="tableforkitchen" parent="HOSUEE" index="28" unique_id=1729966208]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3, 15.3, -24.5)
+
+[node name="toolbox" parent="HOSUEE/Cube_013/Table2" parent_id_path=PackedInt32Array(557752972, 715564583) index="0" unique_id=845597312 instance=ExtResource("13_ye34r")]
+transform = Transform3D(1.8274848, -9.649459e-15, -2.5562207e-07, -8.148441e-15, 0.98765385, -7.45658e-08, 4.85682e-07, 1.6777297e-07, 2.2222211, -1.3815799, 1.1098808, 0.0109062195)
+
+[node name="Sprite3D" type="Sprite3D" parent="HOSUEE/Cube_013" parent_id_path=PackedInt32Array(557752972, 940089846) index="10" unique_id=710281046]
+transform = Transform3D(0.010000001, 0, 0, 0, -1.7484555e-10, -0.027000004, 0, 0.004, -1.1802076e-09, -0.07103023, -0.03518803, 0.04106214)
+texture = ExtResource("14_l78rl")
+
+[node name="Sprite3D2" type="Label3D" parent="HOSUEE/Cube_013" parent_id_path=PackedInt32Array(557752972, 940089846) index="11" unique_id=1359374264]
+transform = Transform3D(0.010000001, 0, 0, 0, -1.7484555e-10, -0.027000004, 0, 0.004, -1.1802076e-09, -0.061030224, -0.03518803, 0.04106214)
+text = "odot"
+
+[node name="Cube_015" type="MeshInstance3D" parent="HOSUEE/Cube_013" parent_id_path=PackedInt32Array(557752972, 940089846) index="12" unique_id=173746091]
+transform = Transform3D(-1.2993058, 1.3029457e-14, -8.7422784e-08, -4.96513e-15, 1.2502351, 1.629207e-07, 1.1358893e-07, 2.0368914e-07, -1.0000002, -0.045618977, -0.06888317, -0.00019153953)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("ArrayMesh_jfc5r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_013/Cube_015" unique_id=960915483]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_013/Cube_015/StaticBody3D" unique_id=1223775510]
+shape = SubResource("ConcavePolygonShape3D_0iniy")
+
+[node name="Cube_016" type="MeshInstance3D" parent="HOSUEE/Cube_013" parent_id_path=PackedInt32Array(557752972, 940089846) index="13" unique_id=1975451289]
+transform = Transform3D(-2.0981468e-09, 0.010000004, -6.5567063e-10, 0.048, 4.3711404e-10, -2.1855694e-10, -2.0981465e-09, -1.3113424e-09, -0.004999999, -0.10400001, -0.08000001, 0.029808477)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_013/Cube_016" unique_id=1451578705]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_013/Cube_016/StaticBody3D" unique_id=2079341925]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_017" type="MeshInstance3D" parent="HOSUEE/Cube_013" parent_id_path=PackedInt32Array(557752972, 940089846) index="14" unique_id=1768141246]
+transform = Transform3D(-2.0981472e-09, 0.010000005, -6.5567074e-10, 0.04800001, 4.3711404e-10, -2.18557e-10, -2.0981474e-09, -1.3113426e-09, -0.005, -0.10400001, -0.044000022, 0.014808476)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_013/Cube_017" unique_id=1400974236]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_013/Cube_017/StaticBody3D" unique_id=1631420834]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_018" parent="HOSUEE" index="37" unique_id=943572009]
+transform = Transform3D(30.000002, 0, 0, 0, -3.576279e-06, 35.999996, 0, -30, -4.2915344e-06, 1.0005745, 0.36000007, 0.5180292)
+
+[node name="MeshInstance3D" parent="HOSUEE" index="40" unique_id=2004670552]
+transform = Transform3D(1, 0, 0, 0, 1.8, 0, 0, 0, 0.3, 1.7000002, 5.6800003, 3.4)
+
+[node name="Node3D" parent="HOSUEE/MeshInstance3D" index="1" unique_id=1437698541 instance=ExtResource("17_a104j")]
+transform = Transform3D(-1, -8.7422784e-08, 0, 4.856821e-08, -0.5555556, 0, 0, 0, 3.3333333, 1.2000008, 2.723143, -2.6666718)
+
+[node name="table" parent="HOSUEE/secondfloor/Cube_002" parent_id_path=PackedInt32Array(557752972, 1043786736, 1780766954) index="7" unique_id=29296204]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.030000001, 0.28000003, 0.04800006)
+
+[node name="fridge" parent="HOSUEE/secondfloor/Cube_002" parent_id_path=PackedInt32Array(557752972, 1043786736, 1780766954) index="8" unique_id=86621068]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.014000002, 0.28000003, 0.06800007)
+
+[node name="cabinet2" parent="HOSUEE/secondfloor/Cube_004" parent_id_path=PackedInt32Array(557752972, 1043786736, 310585724) index="11" unique_id=1082360302]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.060000002, 0.27400005, 0.028000057)
+
+[node name="shelfR" parent="HOSUEE/secondfloor/Cube_004" parent_id_path=PackedInt32Array(557752972, 1043786736, 310585724) index="12" unique_id=1871844450]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.09000001, 0.27400005, 0.028000057)
+
+[node name="shelfL" parent="HOSUEE/secondfloor/Cube_004" parent_id_path=PackedInt32Array(557752972, 1043786736, 310585724) index="13" unique_id=1784721736]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.074, 0.27400005, 0.04800006)
+
+[node name="umbrella" parent="HOSUEE/secondfloor/Cube_011" parent_id_path=PackedInt32Array(557752972, 1043786736, 144489382) index="4" unique_id=84530986]
+transform = Transform3D(-0.010000002, 5.551115e-17, -8.742278e-10, -8.7422797e-10, -1.1920936e-09, 0.010000004, -1.5972725e-16, 0.010000004, 1.1920936e-09, -0.026000008, 0.19000001, 0.11100008)
+
+[node name="dumbellshelf" parent="HOSUEE/secondfloor/Cube_014" parent_id_path=PackedInt32Array(557752972, 1043786736, 1471459784) index="9" unique_id=1038678509]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.062000006, 0.28500006, 0.06100008)
+
+[node name="benchpress" parent="HOSUEE/secondfloor/Cube_014" parent_id_path=PackedInt32Array(557752972, 1043786736, 1471459784) index="10" unique_id=70484336]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.09200001, 0.28500006, 0.07100007)
+
+[node name="treadmill" parent="HOSUEE/secondfloor/Cube_014" parent_id_path=PackedInt32Array(557752972, 1043786736, 1471459784) index="11" unique_id=271172745]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.076000005, 0.2850001, 0.09100007)
+
+[node name="fireplace2" parent="HOSUEE/secondfloor/Cube_015" parent_id_path=PackedInt32Array(557752972, 1043786736, 1706906492) index="8" unique_id=180516333]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0, 0.28500006, 0.008000046)
+
+[node name="desk" parent="HOSUEE/secondfloor/Cube_015" parent_id_path=PackedInt32Array(557752972, 1043786736, 1706906492) index="9" unique_id=2096965129]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.030000003, 0.28500006, 0.018000051)
+
+[node name="library" parent="HOSUEE/secondfloor/Cube_015" parent_id_path=PackedInt32Array(557752972, 1043786736, 1706906492) index="10" unique_id=1685907598]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, 0.014000001, 0.28500006, 0.038000062)
+
+[node name="couch" parent="HOSUEE/secondfloor/Cube_016" parent_id_path=PackedInt32Array(557752972, 1043786736, 1522798203) index="10" unique_id=995676120]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, -0.07100001, 0.18400005, 0.07100005)
+
+[node name="bed" parent="HOSUEE/secondfloor/Cube_016" parent_id_path=PackedInt32Array(557752972, 1043786736, 1522798203) index="11" unique_id=2076224733]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, -0.041, 0.18400005, 0.08100005)
+
+[node name="bedsidetable" parent="HOSUEE/secondfloor/Cube_016" parent_id_path=PackedInt32Array(557752972, 1043786736, 1522798203) index="12" unique_id=1370079760]
+transform = Transform3D(-0.010000002, 9.860764e-38, -8.742278e-10, -8.742279e-10, -1.1920934e-09, 0.010000003, -4.8704944e-17, 0.010000003, 1.1920934e-09, -0.057000007, 0.184, 0.101000056)
+
+[node name="chair" parent="HOSUEE/secondfloor" parent_id_path=PackedInt32Array(557752972, 1043786736) index="17" unique_id=1962889057]
+transform = Transform3D(-1, 0, -8.742277e-08, 0, 1, 0, 8.742277e-08, 0, -1, 1.1368684e-13, 11.3, -20)
+
+[node name="Decal" parent="HOSUEE/secondfloor/packagegoeshere" parent_id_path=PackedInt32Array(557752972, 1043786736, 1893008461) index="0" unique_id=540165947]
+transform = Transform3D(1, 7.1054274e-15, 0, 0, 1, 0, 0, -7.1054274e-15, 1, 0.12047136, -0.4499998, -0.0024656057)
+
+[node name="Cube_011" type="MeshInstance3D" parent="HOSUEE" unique_id=1849740790]
+transform = Transform3D(-100.000015, 1.0421608e-12, -8.742279e-06, 8.742279e-06, 1.1920929e-05, -100.00001, 0, -100.00001, -1.1920929e-05, 2, -0.019153595, 0)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("ArrayMesh_jfc5r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_011" unique_id=390861613]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_011/StaticBody3D" unique_id=1139843472]
+shape = SubResource("ConcavePolygonShape3D_0iniy")
+
+[node name="Cube_014" type="MeshInstance3D" parent="HOSUEE" unique_id=2144600043]
+transform = Transform3D(-7.199998, -2.3254466e-07, 7.1054274e-15, 5.684342e-14, -1.1627232e-07, -0.49999973, 6.294438e-07, -2.660001, 2.1855683e-08, 0.8000005, 2.9808464, -3.7)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_014" unique_id=1446953979]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_014/StaticBody3D" unique_id=1411104693]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_025" type="MeshInstance3D" parent="HOSUEE" unique_id=345038718]
+transform = Transform3D(-7.1999974, -1.9347717e-06, 4.3711363e-08, 1.2588873e-06, -11.065604, 4.3711356e-08, 6.2944366e-07, 9.673859e-07, 0.4999997, 0.7999998, -5.5876293, 3.3000002)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_025" unique_id=137999411]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_025/StaticBody3D" unique_id=2066304964]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_028" type="MeshInstance3D" parent="HOSUEE" unique_id=935252817]
+transform = Transform3D(-7.1999965, -1.6248216e-06, -3.5527137e-15, 0, -8.124105e-07, -0.49999964, 6.294434e-07, -18.58579, 2.1855676e-08, 0.7999993, -11.087631, -5.7999997)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_028" unique_id=271268070]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_028/StaticBody3D" unique_id=697495163]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_026" type="MeshInstance3D" parent="HOSUEE" unique_id=751526516]
+transform = Transform3D(4.720828e-07, 0, 0.49999976, 3.1472175e-07, -11.065603, -3.5527137e-15, 3.5999992, 9.673859e-07, -6.556704e-08, 4.1, -5.5876293, 1.3000002)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_026" unique_id=2029517750]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_026/StaticBody3D" unique_id=845500571]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_027" type="MeshInstance3D" parent="HOSUEE" unique_id=444698237]
+transform = Transform3D(4.720828e-07, 0, 0.49999976, 3.1472175e-07, -11.065603, -3.5527137e-15, 3.5999992, 9.673859e-07, -6.556704e-08, -2.5, -5.5876293, 1.3000002)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_027" unique_id=990535682]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_027/StaticBody3D" unique_id=1233585403]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_015" type="MeshInstance3D" parent="HOSUEE" unique_id=1178875274]
+transform = Transform3D(-4.7999983, -4.4183489e-07, 7.1054274e-15, 0, -2.2091741e-07, -0.49999973, 4.1962917e-07, -5.0540023, 2.1855683e-08, 0.8000008, 6.9808464, -4.7)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_015" unique_id=613599475]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_015/StaticBody3D" unique_id=1085730996]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_016" type="MeshInstance3D" parent="HOSUEE" unique_id=1259568313]
+transform = Transform3D(1.0719405e-06, -1.0640001, 6.8483317e-09, 4.079998, 8.9002526e-08, -0.43301246, 7.066766, 1.4901161e-07, 0.24999979, 2.6933255, 4.9888477, -10.8)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_016" unique_id=959982593]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_016/StaticBody3D" unique_id=1154223845]
+transform = Transform3D(1, -8.881784e-16, 2.3415257e-16, 0, 1, 1.7763568e-15, -4.768371e-07, -7.1054274e-15, 1, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_017" type="MeshInstance3D" parent="HOSUEE" unique_id=1449908667]
+transform = Transform3D(6.675719e-07, -1.0640002, -2.1855689e-08, -1.335144e-06, 4.6508934e-08, -0.49999973, 11.423997, 8.940697e-08, -5.9604627e-08, 3.7933238, 2.8888474, -10.1)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_017" unique_id=1349870827]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_017/StaticBody3D" unique_id=994048937]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_020" type="MeshInstance3D" parent="HOSUEE" unique_id=249176322]
+transform = Transform3D(2.0861624e-07, -1.0640004, -2.1855692e-08, -1.9073492e-07, 4.6508948e-08, -0.49999982, 1.6319996, 5.9604645e-08, -5.960465e-08, 2.7933238, 2.8888474, -15)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_020" unique_id=1955206741]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_020/StaticBody3D" unique_id=319937036]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_021" type="MeshInstance3D" parent="HOSUEE" unique_id=1114177723]
+transform = Transform3D(-7.6799974, -4.4183489e-07, 3.5527137e-15, 5.684342e-14, -2.2091741e-07, -0.4999997, 6.7140667e-07, -5.0540023, 2.1855682e-08, -0.19999886, 10.980846, -4.7)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_021" unique_id=947652168]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_021/StaticBody3D" unique_id=1720309213]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_029" type="MeshInstance3D" parent="HOSUEE" unique_id=1575128040]
+transform = Transform3D(-7.679996, 1.1368684e-13, 4.3711363e-08, -5.684342e-14, 17.587929, -3.821369e-15, -6.714066e-07, 4.9453778e-14, -0.49999967, -0.19999807, 19.980846, -6.975574)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_029" unique_id=1343931461]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_029/StaticBody3D" unique_id=1383469004]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_022" type="MeshInstance3D" parent="HOSUEE" unique_id=396853157]
+transform = Transform3D(-7.066766, -1.0381028e-07, -0.24999988, 4.079999, 6.2310215e-09, -0.4330125, 7.133697e-07, -1.0640002, 2.1855683e-08, 6.393325, 8.988847, -4.2999997)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_022" unique_id=2015307190]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_022/StaticBody3D" unique_id=1292173365]
+transform = Transform3D(1, -8.881784e-16, 2.3415257e-16, 0, 1, 1.7763568e-15, -4.768371e-07, -7.1054274e-15, 1, 0, 0, 0)
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_023" type="MeshInstance3D" parent="HOSUEE" unique_id=1189401898]
+transform = Transform3D(-8.159998, -9.3017846e-08, 1.5893278e-08, -2.4030464e-07, -4.650892e-08, -0.49999976, 7.133697e-07, -1.0640002, 2.1855683e-08, 7.2933245, 6.8888464, -3.1999998)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_023" unique_id=788783374]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_023/StaticBody3D" unique_id=1848775613]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="Cube_024" type="MeshInstance3D" parent="HOSUEE" unique_id=440552633]
+transform = Transform3D(-1.6319995, -9.301784e-08, 1.5893278e-08, -4.8060926e-08, -4.6508916e-08, -0.49999982, 1.4267393e-07, -1.0640001, 2.1855685e-08, 10.593325, 6.8888464, -4.2)
+material_override = SubResource("StandardMaterial3D_mxlax")
+mesh = SubResource("BoxMesh_0iniy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="HOSUEE/Cube_024" unique_id=652432267]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HOSUEE/Cube_024/StaticBody3D" unique_id=503243795]
+shape = SubResource("ConcavePolygonShape3D_ci5uh")
+
+[node name="truck" parent="." unique_id=1140167345 instance=ExtResource("15_lph7v")]
+transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, -20, 0, -6)
+
+[node name="paintings" type="Node3D" parent="." unique_id=1190620410]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 0.5, -1.7258955, 2, 4.7)
+
+[node name="Node3D4" parent="." unique_id=2007003877 instance=ExtResource("17_a104j")]
+transform = Transform3D(5.99, 0, 0, 0, 5.99, 0, 0, 0, 5.99, 0.8, 0, -7.5)
+knockback_force = 20.0
+
+[node name="Sprite3D" parent="Node3D4" index="0" unique_id=977778233]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, 1, 0, -1, -4.3711392e-08, 0, 0.002, 0.1836394)
+
+[node name="Cube_008" type="MeshInstance3D" parent="." unique_id=1582470845]
+transform = Transform3D(613.80005, 0, 0, 0, -8.497239e-05, 110.00005, 0, -712.80005, -1.3113029e-05, 0, 285.7, 6)
+cast_shadow = 0
+mesh = SubResource("ArrayMesh_jq2cn")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube_008" unique_id=68863899]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube_008/StaticBody3D" unique_id=134553972]
+shape = SubResource("ConcavePolygonShape3D_a5s8o")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Cube_008" unique_id=778118075]
+libraries/ = SubResource("AnimationLibrary_jq2cn")
+autoplay = &"dancedance"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=712725992]
+transform = Transform3D(-1.5, 0, 8.742277e-08, 0, 1.6, 0, -1.3113416e-07, 0, -0.99999994, 3, 289, 30)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 1
+billboard = 2
+double_sided = false
+texture = ExtResource("18_v0pkk")
+
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=2037383993]
+transform = Transform3D(-2.835, 0, 8.742275e-08, 0, 2.5760002, 0, -2.4784356e-07, 0, -0.9999997, 21, 296, -5)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 1
+billboard = 2
+double_sided = false
+texture = ExtResource("19_ff834")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=1799205631]
+transform = Transform3D(-1.5, 0, 8.742277e-08, 0, 1.6, 0, -1.3113416e-07, 0, -0.99999994, 8, 289, 30)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 1
+flip_h = true
+billboard = 2
+double_sided = false
+texture = ExtResource("18_v0pkk")
+
+[node name="Sprite3D4" type="Sprite3D" parent="." unique_id=1601474488]
+transform = Transform3D(-1.5, 0, 8.742277e-08, 0, 1.6, 0, -1.3113416e-07, 0, -0.99999994, -2, 289, 30)
+cast_shadow = 0
+visibility_range_end = 50.0
+visibility_range_fade_mode = 1
+flip_h = true
+billboard = 2
+double_sided = false
+texture = ExtResource("18_v0pkk")
+
+[editable path="HOSUEE"]
+[editable path="HOSUEE/Cube/packagegoeshere14"]
+[editable path="HOSUEE/Cube/packagegoeshere15"]
+[editable path="HOSUEE/Cube_003/packagegoeshere1"]
+[editable path="HOSUEE/Cube_003/packagegoeshere2"]
+[editable path="HOSUEE/Cube_003/packagegoeshere3"]
+[editable path="HOSUEE/Cube_003/kitchendrawer"]
+[editable path="HOSUEE/Cube_009/packagegoeshere4"]
+[editable path="HOSUEE/Cube_009/packagegoeshere5"]
+[editable path="HOSUEE/Cube_009/packagegoeshere6"]
+[editable path="HOSUEE/Cube_009/bathtubthingy"]
+[editable path="HOSUEE/Cube_010/packagegoeshere7"]
+[editable path="HOSUEE/Cube_010/packagegoeshere8"]
+[editable path="HOSUEE/Cube_010/packagegoeshere9"]
+[editable path="HOSUEE/Cube_010/packagegoeshere10"]
+[editable path="HOSUEE/Cube_013/packagegoeshere11"]
+[editable path="HOSUEE/Cube_013/packagegoeshere12"]
+[editable path="HOSUEE/Cube_013/packagegoeshere13"]
+[editable path="HOSUEE/secondfloor"]
+[editable path="HOSUEE/secondfloor/Cube_002/packagegoeshere4"]
+[editable path="HOSUEE/secondfloor/Cube_002/packagegoeshere5"]
+[editable path="HOSUEE/secondfloor/Cube_004/Node3D"]
+[editable path="HOSUEE/secondfloor/Cube_004/packagegoeshere8"]
+[editable path="HOSUEE/secondfloor/Cube_004/packagegoeshere9"]
+[editable path="HOSUEE/secondfloor/Cube_004/packagegoeshere10"]
+[editable path="HOSUEE/secondfloor/Cube_011/packagegoeshere"]
+[editable path="HOSUEE/secondfloor/Cube_014/packagegoeshere5"]
+[editable path="HOSUEE/secondfloor/Cube_014/packagegoeshere6"]
+[editable path="HOSUEE/secondfloor/Cube_014/packagegoeshere7"]
+[editable path="HOSUEE/secondfloor/Cube_015/packagegoeshere2"]
+[editable path="HOSUEE/secondfloor/Cube_015/packagegoeshere6"]
+[editable path="HOSUEE/secondfloor/Cube_015/packagegoeshere7"]
+[editable path="HOSUEE/secondfloor/Cube_016/couchcushion"]
+[editable path="HOSUEE/secondfloor/Cube_016/packagegoeshere"]
+[editable path="HOSUEE/secondfloor/Cube_016/packagegoeshere3"]
+[editable path="HOSUEE/secondfloor/Cube_016/packagegoeshere2"]
+[editable path="HOSUEE/secondfloor/packagegoeshere"]
+[editable path="Node3D4"]

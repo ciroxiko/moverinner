@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bgni0tkl8s2hm"
+path="res://.godot/imported/a normal day at work.ogg-0a8487e262d43022c210b35af9760d59.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/end/a normal day at work.ogg"
+dest_files=["res://.godot/imported/a normal day at work.ogg-0a8487e262d43022c210b35af9760d59.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

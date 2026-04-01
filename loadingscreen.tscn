@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://b51i7gn1ructh"]
+
+[ext_resource type="Script" uid="uid://2lq4idhdef2a" path="res://loadingscreen.gd" id="1_k5ory"]
+[ext_resource type="Texture2D" uid="uid://t02q2dsg3vg2" path="res://textures/boxtransition.png" id="2_nfnlp"]
+[ext_resource type="PackedScene" uid="uid://b8ai7s4hi1el3" path="res://levels/titlecard.tscn" id="3_tl1rq"]
+
+[node name="loadyboady" type="Control" unique_id=876577099]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_k5ory")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1285172120]
+clip_children = 2
+position = Vector2(576, 323.99997)
+scale = Vector2(3.3294797, 1.8728325)
+texture = ExtResource("2_nfnlp")
+hframes = 5
+
+[node name="Label" type="Label" parent="Sprite2D3" unique_id=1242147929]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -184.5
+offset_right = -130.0
+offset_bottom = -161.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 38
+text = "LOADING..."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cutscenekeepr" type="MarginContainer" parent="." unique_id=2000582897]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="cutscenekeepr" unique_id=1235266286]
+layout_mode = 2
+
+[node name="loadtime" type="Label" parent="." unique_id=1113995421]
+layout_mode = 0
+offset_left = 290.0
+offset_top = 8.0
+offset_right = 406.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "90909%"
+
+[node name="cargando" type="Label" parent="." unique_id=1006193834]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 8.0
+offset_right = 281.0
+offset_bottom = 54.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "actually loadin.."
+
+[node name="titlecard" parent="." unique_id=487386806 instance=ExtResource("3_tl1rq")]
+layout_mode = 1
+
+[node name="lightup" parent="titlecard/iamges" parent_id_path=PackedInt32Array(487386806, 1486206771) index="0" unique_id=1688661696]
+visible = false
+
+[editable path="titlecard"]

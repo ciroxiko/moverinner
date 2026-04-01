@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d1uajtdkcaokf"
+path="res://.godot/imported/plaster the walls.mp3-dcffb6c9a6545caf49fc7e24393d7614.mp3str"
+
+[deps]
+
+source_file="res://music/plaster the walls.mp3"
+dest_files=["res://.godot/imported/plaster the walls.mp3-dcffb6c9a6545caf49fc7e24393d7614.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

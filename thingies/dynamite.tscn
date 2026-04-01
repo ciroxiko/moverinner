@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://by4ms1nsqht5e"]
+
+[ext_resource type="Script" uid="uid://d2n4s7qouuuq" path="res://dynamite.gd" id="1_y01xu"]
+[ext_resource type="Texture2D" uid="uid://bslbftf7d2qnk" path="res://models/dynamite_DYN.png" id="2_se8it"]
+[ext_resource type="ArrayMesh" uid="uid://bxlaf5s0q7dsr" path="res://models/dynamite.obj" id="3_sh3b5"]
+[ext_resource type="AudioStream" uid="uid://eb3ichh87p8h" path="res://audios/topple.wav" id="4_p3xti"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rde82"]
+resource_name = "Material.002"
+albedo_texture = ExtResource("2_se8it")
+metallic = 0.5
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_rde82"]
+height = 1.6926758
+radius = 0.33642578
+
+[sub_resource type="Animation" id="Animation_y01xu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2)]
+}
+
+[sub_resource type="Animation" id="Animation_se8it"]
+resource_name = "boomb"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Area3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666669, 1, 1.3666667),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(0.2, 0.2, 0.2), Vector3(4.57, 4.57, 4.57), Vector3(4.57, 4.57, 4.57), Vector3(0.2, 0.2, 0.2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sh3b5"]
+_data = {
+&"RESET": SubResource("Animation_y01xu"),
+&"boomb": SubResource("Animation_se8it")
+}
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_p3xti"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ntf7"]
+shading_mode = 0
+
+[sub_resource type="SphereMesh" id="SphereMesh_4ktjk"]
+material = SubResource("StandardMaterial3D_3ntf7")
+
+[node name="dynamite" type="RigidBody3D" unique_id=180516333 groups=["pickable"]]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+collision_layer = 5
+collision_mask = 5
+input_capture_on_drag = true
+mass = 3.0
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_y01xu")
+CHALLENGE_item = true
+texty = ""
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=315867512]
+transform = Transform3D(1, 0, 0, 0, 1.2, 0, 0, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_rde82")
+mesh = ExtResource("3_sh3b5")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1691371746]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.4217146, 0)
+shape = SubResource("CylinderShape3D_rde82")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1349702180]
+stream = ExtResource("4_p3xti")
+bus = &"sfx"
+
+[node name="exploshionboomb" type="AnimationPlayer" parent="." unique_id=1050887892]
+libraries/ = SubResource("AnimationLibrary_sh3b5")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=510829350]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.4, 0)
+collision_layer = 255
+collision_mask = 255
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1589527111]
+shape = SubResource("SphereShape3D_p3xti")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Area3D" unique_id=1706052350]
+mesh = SubResource("SphereMesh_4ktjk")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

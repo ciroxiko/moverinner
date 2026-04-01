@@ -1,0 +1,222 @@
+[gd_scene format=3 uid="uid://kade10jf353s"]
+
+[ext_resource type="Script" uid="uid://dlfd6xojanyqy" path="res://levels/level_1.gd" id="1_pdpul"]
+[ext_resource type="PackedScene" uid="uid://bkxq2suc24sa4" path="res://thingies/player.tscn" id="1_sjb42"]
+[ext_resource type="Texture2D" uid="uid://4k4nlj1rf2f" path="res://textures/grass.png" id="3_lf3p4"]
+[ext_resource type="PackedScene" uid="uid://cnk3hs0g32odo" path="res://thingies/package.tscn" id="4_ua5ty"]
+[ext_resource type="Texture2D" uid="uid://bxtwnptk8rl1s" path="res://textures/garagedoor.png" id="5_yydhl"]
+[ext_resource type="Texture2D" uid="uid://bi7lat6h78n0e" path="res://textures/planks.png" id="6_mxqdg"]
+[ext_resource type="AudioStream" uid="uid://bbewg86oycdqj" path="res://audios/winnerwinner.wav" id="7_8hd6v"]
+[ext_resource type="Texture2D" uid="uid://ck5lheo6k8wlx" path="res://textures/bathroom.png" id="7_wieee"]
+[ext_resource type="Texture2D" uid="uid://dxda1uc2r3hdh" path="res://textures/tiles.png" id="8_xtf7k"]
+[ext_resource type="Texture2D" uid="uid://bdfvbrjwa5g6i" path="res://icon.svg" id="12_bekh1"]
+[ext_resource type="PackedScene" uid="uid://bi1s2gjt5gjyd" path="res://models/hosuee.tscn" id="23_53hnx"]
+[ext_resource type="PackedScene" uid="uid://dgokgeb2vyvxq" path="res://thingies/truck.tscn" id="30_4mjh6"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_pdtm5"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_b3oru"]
+sky_material = SubResource("ProceduralSkyMaterial_pdtm5")
+
+[sub_resource type="Environment" id="Environment_ua5ty"]
+background_mode = 2
+sky = SubResource("Sky_b3oru")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_61w3m"]
+albedo_texture = ExtResource("3_lf3p4")
+uv1_scale = Vector3(5, 5, 5)
+uv1_triplanar = true
+uv2_triplanar_sharpness = 1.2311445
+texture_filter = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pdpul"]
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_sjb42"]
+data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
+
+[node name="Node3D" type="Node3D" unique_id=1314195663]
+script = ExtResource("1_pdpul")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2045994473]
+environment = SubResource("Environment_ua5ty")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1417729659]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="player" parent="." unique_id=1112215900 instance=ExtResource("1_sjb42")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, -9)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=960899091]
+transform = Transform3D(130.5, 0, 0, 0, 1, 0, 0, 0, 83.9, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_61w3m")
+mesh = SubResource("PlaneMesh_pdpul")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1219027966]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=1222967169]
+shape = SubResource("ConcavePolygonShape3D_sjb42")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="MeshInstance3D" unique_id=589250507]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D2" unique_id=1409109938]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+shape = SubResource("ConcavePolygonShape3D_sjb42")
+
+[node name="Node3D" parent="." unique_id=180516333 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11, 5.3, -6.4999995)
+texty = "rug"
+targetid = "15"
+texture = ExtResource("6_mxqdg")
+
+[node name="Node3D6" parent="." unique_id=207726895 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 6.3, -6.4999995)
+texty = "table for garage"
+targetid = "11"
+texture = ExtResource("5_yydhl")
+
+[node name="Node3D3" parent="." unique_id=1686991567 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 5.3, -5.4999995)
+texty = "couch"
+targetid = "14"
+texture = ExtResource("6_mxqdg")
+
+[node name="Node3D2" parent="." unique_id=1181823064 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 5.3, -5.4999995)
+texty = "shelf"
+targetid = "12"
+texture = ExtResource("5_yydhl")
+
+[node name="Node3D4" parent="." unique_id=745101038 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 5.3, -6.4999995)
+texty = "car."
+targetid = "13"
+texture = ExtResource("5_yydhl")
+
+[node name="Node3D5" parent="." unique_id=1135051760 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 6.3, -6.505688)
+texty = "bed"
+targetid = "10"
+
+[node name="Node3D7" parent="." unique_id=1517664356 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 6.3, -5.4999995)
+texty = "closet"
+targetid = "9"
+
+[node name="Node3D8" parent="." unique_id=1288537701 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11, 8.3, -6.4999995)
+texty = "bedside table on the left"
+targetid = "8"
+
+[node name="Node3D9" parent="." unique_id=1291235253 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 9.3, -6.4999995)
+texty = "bathtub"
+targetid = "4"
+texture = ExtResource("7_wieee")
+
+[node name="Node3D10" parent="." unique_id=1596177824 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -9, 8.3, -5.4999995)
+texty = "bedside table on the right"
+targetid = "7"
+
+[node name="Node3D11" parent="." unique_id=1178511539 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 8.3, -5.4999995)
+texty = "sink"
+targetid = "5"
+texture = ExtResource("7_wieee")
+
+[node name="Node3D12" parent="." unique_id=1796710839 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7, 8.3, -6.4999995)
+texty = "toilet"
+targetid = "6"
+texture = ExtResource("7_wieee")
+
+[node name="Node3D13" parent="." unique_id=1482310857 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 9.3, -6.505688)
+texty = "oven"
+targetid = "2"
+texture = ExtResource("8_xtf7k")
+
+[node name="Node3D14" parent="." unique_id=82767632 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 9.3, -5.4999995)
+texty = "fridge"
+targetid = "3"
+texture = ExtResource("8_xtf7k")
+
+[node name="Node3D15" parent="." unique_id=1091474702 instance=ExtResource("4_ua5ty")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -8, 11.3, -5.4999995)
+texty = "table for kitchen"
+targetid = "1"
+texture = ExtResource("8_xtf7k")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=67008934]
+stream = ExtResource("7_8hd6v")
+
+[node name="Label" type="Label" parent="." unique_id=892417400]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.5
+offset_top = -11.5
+offset_right = 44.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 88
+text = "YOU WIN!!!!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=163336319]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -243.0
+offset_top = 43.5
+offset_right = 243.0
+offset_bottom = 164.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 41
+text = "YOU WIN!!!!"
+horizontal_alignment = 1
+
+[node name="HOSUEE" parent="." unique_id=439986649 instance=ExtResource("23_53hnx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.001, 3)
+
+[node name="truck" parent="." unique_id=1140167345 instance=ExtResource("30_4mjh6")]
+transform = Transform3D(-1.7484556e-08, 0, 0.4, 0, 0.4, 0, -0.4, 0, -1.7484556e-08, -20, 0, -6)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=710281046]
+transform = Transform3D(1, 0, 0, 0, 0.39999998, 0, 0, 0, 2.7, -7.103022, 4.1072135, 6.518802)
+texture = ExtResource("12_bekh1")
+
+[node name="Sprite3D2" type="Label3D" parent="." unique_id=1359374264]
+transform = Transform3D(1, 0, 0, 0, 0.39999998, 0, 0, 0, 2.7, -6.103022, 4.1072135, 6.518802)
+text = "odot"
+
+[editable path="HOSUEE"]
+[editable path="HOSUEE/Cube/packagegoeshere5"]
+[editable path="HOSUEE/Cube/packagegoeshere6"]
+[editable path="HOSUEE/Cube_003/packagegoeshere7"]
+[editable path="HOSUEE/Cube_003/packagegoeshere8"]
+[editable path="HOSUEE/Cube_003/packagegoeshere4"]
+[editable path="HOSUEE/Cube_009/packagegoeshere3"]
+[editable path="HOSUEE/Cube_009/packagegoeshere12"]
+[editable path="HOSUEE/Cube_009/packagegoeshere13"]
+[editable path="HOSUEE/Cube_010/packagegoeshere"]
+[editable path="HOSUEE/Cube_010/packagegoeshere14"]
+[editable path="HOSUEE/Cube_010/packagegoeshere15"]
+[editable path="HOSUEE/Cube_010/packagegoeshere2"]
+[editable path="HOSUEE/Cube_013/packagegoeshere9"]
+[editable path="HOSUEE/Cube_013/packagegoeshere11"]
+[editable path="HOSUEE/Cube_013/packagegoeshere10"]

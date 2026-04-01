@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://ct5xp5rngjuxw"]
+
+[ext_resource type="PackedScene" uid="uid://cn73iq02fgxbf" path="res://models/umbella.glb" id="1_kltj6"]
+[ext_resource type="Script" uid="uid://bhct05ee04ien" path="res://thingies/umbella.gd" id="2_uhvjs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kltj6"]
+size = Vector3(0.6, 3.3000002, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uhvjs"]
+size = Vector3(1.2, 1, 3)
+
+[sub_resource type="Animation" id="Animation_kltj6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube:blend_shapes/Key 1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_uhvjs"]
+resource_name = "open"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Cube:blend_shapes/Key 1")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7fhe3"]
+_data = {
+&"RESET": SubResource("Animation_kltj6"),
+&"open": SubResource("Animation_uhvjs")
+}
+
+[node name="umbella" unique_id=145051166 groups=["interactables"] instance=ExtResource("1_kltj6")]
+script = ExtResource("2_uhvjs")
+
+[node name="Cube" parent="." index="0" unique_id=1325205270]
+"blend_shapes/Key 1" = 1.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cube" index="0" unique_id=1990275013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6500001, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cube/StaticBody3D" index="0" unique_id=1168833296]
+shape = SubResource("BoxShape3D_kltj6")
+
+[node name="Area3D" type="Area3D" parent="." index="1" unique_id=65547721]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" index="0" unique_id=501570388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+shape = SubResource("BoxShape3D_uhvjs")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." index="2" unique_id=785127102]
+libraries/ = SubResource("AnimationLibrary_7fhe3")

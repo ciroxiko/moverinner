@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://b5sg16up5oy75"]
+
+[ext_resource type="PackedScene" uid="uid://dml4dfml2osjx" path="res://models/kitchendrawer.glb" id="1_jeiml"]
+[ext_resource type="Texture2D" uid="uid://byn3wheou7tb7" path="res://textures/extrataskthingies/kitchenspritehseet.png" id="2_hadqv"]
+[ext_resource type="Script" uid="uid://b4m53hkkuqjph" path="res://thingies/kitchendrawer.gd" id="2_ledn1"]
+
+[node name="kitchendrawer" unique_id=754422876 instance=ExtResource("1_jeiml")]
+script = ExtResource("2_ledn1")
+
+[node name="Cube" parent="." index="0" unique_id=78524087]
+"blend_shapes/Key 1" = 1.0
+
+[node name="Sprite3D" type="Sprite3D" parent="." index="1" unique_id=1842603870]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.2, 0.68904847, 0.6)
+billboard = 1
+texture = ExtResource("2_hadqv")
+hframes = 5
+
+[node name="Sprite3D2" type="Sprite3D" parent="." index="2" unique_id=1089506136]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.2, 0.68904847, 0.20000002)
+billboard = 1
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 1
+
+[node name="Sprite3D3" type="Sprite3D" parent="." index="3" unique_id=951299947]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.2, 0.68904847, -0.19999999)
+billboard = 1
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 2
+
+[node name="Sprite3D4" type="Sprite3D" parent="." index="4" unique_id=950002962]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.2, 0.68904847, -0.6)
+billboard = 1
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 3
+
+[node name="Sprite3D5" type="Sprite3D" parent="." index="5" unique_id=1383624742]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.2, 0.24050519, 0.6)
+billboard = 1
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 3
+
+[node name="Sprite3D6" type="Sprite3D" parent="." index="6" unique_id=1875984205]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.2, 0.24050519, 0.20000002)
+billboard = 1
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 4
+
+[node name="Sprite3D7" type="Sprite3D" parent="." index="7" unique_id=1377640310]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.2, 0.24050519, -0.19999999)
+billboard = 1
+texture = ExtResource("2_hadqv")
+hframes = 5
+
+[node name="Sprite3D8" type="Sprite3D" parent="." index="8" unique_id=133487442]
+transform = Transform3D(-1.5342696e-08, 0, 0.27, 0, 0.27, 0, -0.351, 0, -1.1802075e-08, 0.2, 0.24050519, -0.6)
+billboard = 1
+texture = ExtResource("2_hadqv")
+hframes = 5
+frame = 1
+
+[node name="Area2D" type="Area2D" parent="." index="9" unique_id=2094421931]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." index="10" unique_id=1832084056]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" index="0" unique_id=790186858]
+size = Vector2i(1152, 648)
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" index="0" unique_id=871849398]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.7, 0.6, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="." index="11" unique_id=715500185]
+position = Vector2(990, 306)
+scale = Vector2(1.5208334, 1.5208334)
+texture = ExtResource("2_hadqv")
+hframes = 5

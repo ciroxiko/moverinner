@@ -1,0 +1,295 @@
+[gd_scene format=3 uid="uid://6vlpk7n4hugy"]
+
+[ext_resource type="Script" uid="uid://7uxor6gsft8x" path="res://thingies/sinkforwashin.gd" id="1_jhjit"]
+[ext_resource type="ArrayMesh" uid="uid://cedjhc1jrjlob" path="res://models/sink.obj" id="1_shx5v"]
+[ext_resource type="Texture2D" uid="uid://b1jijb2fur3ea" path="res://textures/extrataskthingies/handswash.png" id="2_8gmva"]
+[ext_resource type="Shader" uid="uid://bcs8twqcvd8rb" path="res://thingies/packagegoeshere.tres" id="3_dq3eg"]
+[ext_resource type="Texture2D" uid="uid://bdg44cnx50pkp" path="res://textures/extrataskthingies/cleanmeterback.png" id="5_2bn7w"]
+[ext_resource type="Texture2D" uid="uid://c6v7lb7hhetyk" path="res://textures/extrataskthingies/wasdCLEAN.png" id="5_hg1cg"]
+[ext_resource type="Texture2D" uid="uid://nwhqj7r1ie82" path="res://textures/extrataskthingies/cleanmeter.png" id="6_po8mi"]
+[ext_resource type="Texture2D" uid="uid://cwrfa18ajo3fu" path="res://textures/extrataskthingies/clenmeterfill.png" id="7_ir2dl"]
+[ext_resource type="Texture2D" uid="uid://d0c3b4afvqkf" path="res://textures/extrataskthingies/WASHED.png" id="9_po8mi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_jhjit"]
+render_priority = 0
+shader = ExtResource("3_dq3eg")
+
+[sub_resource type="Curve" id="Curve_hg1cg"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6759259, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.019455314), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4fw70"]
+curve = SubResource("Curve_hg1cg")
+
+[sub_resource type="Curve" id="Curve_ifg8k"]
+_limits = [0.0, 5.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.53307396), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dy425"]
+curve = SubResource("Curve_ifg8k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_4smbn"]
+radial_velocity_min = 0.99997765
+radial_velocity_max = 1.9999776
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_dy425")
+alpha_curve = SubResource("CurveTexture_4fw70")
+
+[sub_resource type="SphereMesh" id="SphereMesh_2bn7w"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="Animation" id="Animation_po8mi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.695, -0.3)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite3D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 0.98, -0.2)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera3D:current")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("TextureProgressBar:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(390, 75)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("whattopress:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(575.00006, 263)]
+}
+
+[sub_resource type="Animation" id="Animation_ir2dl"]
+resource_name = "intro"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.825, -0.3), Vector3(0, 1.695, -0.3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite3D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.27, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0.98, -0.7), Vector3(0, 0.98, -0.2)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera3D:current")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("TextureProgressBar:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(390, -221.14), Vector2(390, 75)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("whattopress:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.27),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(575, -79.655), Vector2(575.00006, 263)]
+}
+
+[sub_resource type="Animation" id="Animation_54fuq"]
+resource_name = "win"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(1.775, 1.775)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:current")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_otry3"]
+_data = {
+&"RESET": SubResource("Animation_po8mi"),
+&"intro": SubResource("Animation_ir2dl"),
+&"win": SubResource("Animation_54fuq")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_po8mi"]
+size = Vector3(1.2, 1.2, 0.90000004)
+
+[node name="sinkforwashin" type="Node3D" unique_id=166090805 groups=["interactables"]]
+script = ExtResource("1_jhjit")
+
+[node name="Sink" type="MeshInstance3D" parent="." unique_id=421441669]
+transform = Transform3D(1.0000001, 0, 0, 0, 1.0000006, -7.549795e-08, 0, 7.549795e-08, 1.0000006, 0, 0, 0)
+mesh = ExtResource("1_shx5v")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1431781424]
+transform = Transform3D(-1, -7.5710346e-08, 4.3711385e-08, 0, 0.49999997, 0.86602545, -8.742278e-08, 0.86602545, -0.49999997, 0, 1.695, -0.3)
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=663667948]
+transform = Transform3D(-0.5, 4.3638906e-08, -2.5162061e-09, 0, 0.028782044, 0.4991709, 4.371139e-08, 0.4991709, -0.028782044, 0, 0.98, -0.2)
+visible = false
+double_sided = false
+texture_filter = 2
+texture = ExtResource("2_8gmva")
+hframes = 4
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=293504767]
+transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 0, 1.1, 0)
+material_override = SubResource("ShaderMaterial_jhjit")
+emitting = false
+one_shot = true
+explosiveness = 0.58
+process_material = SubResource("ParticleProcessMaterial_4smbn")
+draw_pass_1 = SubResource("SphereMesh_2bn7w")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1861727920]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -186.0
+offset_top = 75.0
+offset_right = 186.0
+offset_bottom = 161.00009
+grow_horizontal = 2
+pivot_offset = Vector2(2880, 0)
+size_flags_horizontal = 4
+nine_patch_stretch = true
+texture_under = ExtResource("5_2bn7w")
+texture_over = ExtResource("6_po8mi")
+texture_progress = ExtResource("7_ir2dl")
+
+[node name="whattopress" type="Sprite2D" parent="." unique_id=1846863602]
+visible = false
+position = Vector2(575.00006, 263)
+scale = Vector2(0.72, 0.61333334)
+texture = ExtResource("5_hg1cg")
+hframes = 4
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=829123622]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -142.0
+offset_top = -89.0
+offset_right = 142.0
+offset_bottom = 89.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1e-05, 1e-05)
+pivot_offset = Vector2(142, 89)
+texture = ExtResource("9_po8mi")
+expand_mode = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1871313664]
+libraries/ = SubResource("AnimationLibrary_otry3")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=470033205]
+collision_layer = 7
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=784292139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.049999982)
+shape = SubResource("BoxShape3D_po8mi")

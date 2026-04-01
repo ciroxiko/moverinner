@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://bhxpxdxm8m7yx"]
+
+[ext_resource type="Script" uid="uid://bkserqob3gnwx" path="res://thingies/cow.gd" id="1_3atmp"]
+[ext_resource type="ArrayMesh" uid="uid://rnlehxfqh8v6" path="res://models/COW.obj" id="1_mx0yq"]
+[ext_resource type="AudioStream" uid="uid://byb6vnen4s4bj" path="res://audios/cowmoo.wav" id="3_xrbog"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mx0yq"]
+points = PackedVector3Array(1.1061513, 1.961096, -1.1101707, -5.091216, 4.4904165, 0.5338997, -5.091216, 4.4904165, -0.60400957, -3.7229998, 0.17196515, -0.6525597, 1.1061513, 2.4665143, 1.2931416, 0.5997424, -0.062360525, 0.91338444, -6.863251, 3.4782426, 0.66030383, 1.0721396, 3.9137897, -0.7005358, -3.4722083, 0.24188758, 0.7950873, -5.091216, 3.7313976, -1.1101707, 0.88084656, 4.001709, 0.98192763, -3.9651415, 3.0191123, 1.2942656, 0.4750894, 0.09925865, -0.79423034, -6.863251, 3.3521109, -0.60400957, 1.1061513, 2.7196693, -1.3632514, -3.9289746, 2.65958, -1.1978842, 0.7768109, 3.9513888, -1.0145547, -6.684678, 4.269005, -0.45528927, -5.091216, 3.60482, 1.166465, -3.7229998, 0.17196515, 0.708882, -3.6012864, 0.19244893, -0.7579852, -6.863251, 4.1106844, 0.66030383, -6.863251, 3.2255335, 0.5338997, 0.7523483, 3.0191123, 1.2942656, 1.1036484, 3.8054645, 0.8851128, -3.9815598, 3.1474078, -1.2557732, 1.1061513, 2.0876734, 1.166465, -4.004368, 3.998415, 0.98017055, -6.863251, 3.2255335, -0.47760546, -6.3560495, 4.363839, -0.60400957, -5.091216, 3.4782426, -1.1101707, -5.091216, 3.4782426, 1.166465)
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=2077614124 groups=["COWS"]]
+script = ExtResource("1_3atmp")
+on = false
+
+[node name="Cow" type="MeshInstance3D" parent="." unique_id=2095894720]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+mesh = ExtResource("1_mx0yq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=607944553]
+transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_mx0yq")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=926476516]
+stream = ExtResource("3_xrbog")
+doppler_tracking = 2

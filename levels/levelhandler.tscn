@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bpmqu80066nyq"]
+
+[ext_resource type="Script" uid="uid://dscggco58cwwf" path="res://levels/levelhandler.gd" id="1_fcwg8"]
+
+[node name="levelhandler" type="Node3D" unique_id=1338798437]
+script = ExtResource("1_fcwg8")

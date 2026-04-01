@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://8g2kim0p1jka"]
+
+[ext_resource type="Script" uid="uid://cvoqyp3rjhden" path="res://packagegoeshere.gd" id="1_g86ym"]
+[ext_resource type="Shader" uid="uid://bcs8twqcvd8rb" path="res://thingies/packagegoeshere.tres" id="2_0dpg2"]
+[ext_resource type="Texture2D" uid="uid://ch1lwontpuemw" path="res://textures/shadowhere.png" id="2_6xyc6"]
+[ext_resource type="AudioStream" uid="uid://didshdgm1tpbi" path="res://audios/built.wav" id="3_5wjiy"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g86ym"]
+size = Vector3(1, 3.6000001, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5wjiy"]
+render_priority = 0
+shader = ExtResource("2_0dpg2")
+
+[sub_resource type="Curve" id="Curve_6xyc6"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.6759259, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.019455314), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_4fw70"]
+curve = SubResource("Curve_6xyc6")
+
+[sub_resource type="Curve" id="Curve_iihbg"]
+_limits = [0.0, 5.0, 0.0, 1.0]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.53307396), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_dy425"]
+curve = SubResource("Curve_iihbg")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jpbvn"]
+radial_velocity_min = 0.99997765
+radial_velocity_max = 4.9999776
+gravity = Vector3(0, 0, 0)
+scale_curve = SubResource("CurveTexture_dy425")
+alpha_curve = SubResource("CurveTexture_4fw70")
+
+[sub_resource type="SphereMesh" id="SphereMesh_jvbnc"]
+
+[node name="packagegoeshere" type="Node3D" unique_id=193889544 groups=["packages"]]
+script = ExtResource("1_g86ym")
+wherebox = null
+enabled = null
+
+[node name="Decal" type="Decal" parent="." unique_id=540165947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+layers = 32
+size = Vector3(2, 1.1, 2)
+texture_albedo = ExtResource("2_6xyc6")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1729365470]
+input_ray_pickable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1150186980]
+shape = SubResource("BoxShape3D_g86ym")
+debug_color = Color(1, 0, 0, 1)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="." unique_id=927942976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+material_override = SubResource("ShaderMaterial_5wjiy")
+emitting = false
+one_shot = true
+explosiveness = 0.58
+process_material = SubResource("ParticleProcessMaterial_jpbvn")
+draw_pass_1 = SubResource("SphereMesh_jvbnc")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1624408426]
+stream = ExtResource("3_5wjiy")
+bus = &"sfx"
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

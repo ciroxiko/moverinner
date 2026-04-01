@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://ct1m6t03lpy0y"]
+
+[ext_resource type="Script" uid="uid://sixxlcvjcou3" path="res://thingies/package.gd" id="1_3ygye"]
+[ext_resource type="Texture2D" uid="uid://dg2xtck1vdqi1" path="res://textures/carpet.png" id="2_flym4"]
+[ext_resource type="Texture2D" uid="uid://b5v816ulynk6d" path="res://levels/boxtexture.png" id="3_asgyh"]
+[ext_resource type="ArrayMesh" uid="uid://cwydpmodv3lv6" path="res://levels/box.obj" id="4_s7e21"]
+[ext_resource type="AudioStream" uid="uid://eb3ichh87p8h" path="res://audios/topple.wav" id="5_pj8h6"]
+[ext_resource type="Texture2D" uid="uid://wfm2m62nctka" path="res://textures/lightbulb.png" id="6_flym4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hq7oy"]
+shading_mode = 0
+albedo_texture = ExtResource("3_asgyh")
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_r0i34"]
+points = PackedVector3Array(1, 2, 1, 1, 2, -1, -1, 2, 1, 1, 0, 1, 1, 0, -1, -1, 2, -1, -1, 0, 1, -1, 0, -1)
+
+[node name="Node3D" type="RigidBody3D" unique_id=180516333 groups=["pickable"]]
+collision_layer = 5
+collision_mask = 5
+input_capture_on_drag = true
+mass = 6.0
+freeze_mode = 1
+contact_monitor = true
+max_contacts_reported = 1
+script = ExtResource("1_3ygye")
+CHALLENGE_item = true
+texture = ExtResource("2_flym4")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1246798914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5025833)
+render_priority = 1
+outline_render_priority = 0
+modulate = Color(0, 0, 0, 1)
+text = "?"
+outline_size = 0
+autowrap_mode = 3
+width = 200.0
+
+[node name="Box" type="MeshInstance3D" parent="." unique_id=315867512]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_hq7oy")
+cast_shadow = 0
+mesh = ExtResource("4_s7e21")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1691371746]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_r0i34")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=1349702180]
+stream = ExtResource("5_pj8h6")
+bus = &"sfx"
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=109773954]
+transform = Transform3D(0.62399995, 0, 0, 0, 0.67199975, 0, 0, 0, 1, 0, 0.5, 0.5025833)
+double_sided = false
+texture_filter = 2
+texture = ExtResource("6_flym4")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=259402026]
+light_bake_mode = 0
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
